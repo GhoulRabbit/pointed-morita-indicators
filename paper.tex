@@ -1,0 +1,2508 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,needspace,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\wt}{\mathop{\rm wt}}
+\DeclareMathOperator{\FPdim}{FPdim}
+\DeclareMathOperator{\Irr}{Irr}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\End}{End}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\,#1}}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\GG}{\mathcal G}
+
+
+\hypersetup{pdftitle={Morita equivalence and higher indicators of pointed fusion categories},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Morita equivalence and higher indicators\\ of pointed fusion categories\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 26 December 2026
+\end{center}
+
+\noindent\textbf{Abstract.}
+We disprove Tucker's Conjecture~5.6 on Frobenius--Schur indicators
+and classify the finite abelian groups for which categorical
+Morita equivalence determines all simple indicator sequences up
+to permutation. At each prime the cyclic factors must have one
+order or two orders $p^a<p^b$ with multiplicities $m,n$ satisfying
+$\min\{a,b-a,m,n\}=1$. Among pointed categories on a fixed finite
+group, allowing nonabelian groups, the least order of a counterexample
+is $64$, and the least odd order is $729$. Both abelian and
+nonabelian $p$-groups attain the sharp bound $p^6$.
+Among abelian groups of order $p^d$ the maximum number of
+distinct multisets on one group in one Morita class is
+$\exp(\Theta(d))$. At fixed exponent $p^b$, $b\ge3$, it is
+$\Theta_b(d^{(b-1)(b-2)/2})$. We recover the indicators in
+the positive cases by interpolating quadratic Gauss sums from
+two traces on the center. At odd order we also give the exact
+criterion for matching indicators by a group isomorphism
+for abelian groups.
+
+\section{The classification for finite abelian groups}
+\label{sec:classification}
+
+Tucker \cite[Conjecture~5.6]{Tucker} proposed that fusion categories
+with the same Grothendieck ring should have indistinguishable
+Frobenius--Schur indicators whenever they are categorically Morita
+equivalent.
+His examples came from near-group and Haagerup--Izumi categories.
+In a pointed category every simple object
+is invertible. The simples form a group $G$ and the based ring
+is $\Z[G]$. The freedom in the tensor structure lies in a
+$3$-cocycle on $G$. We compare the multiset
+\[
+ \mathcal I(\cC)=
+ \big\{\,(\nu_m(g))_{m\ge1}:g\in G\,\big\}
+\]
+with multiplicities, using the canonical positive spherical
+structure. Equality permits one simultaneous permutation of the
+simples for all indices.
+
+Write $C_n=\Z/n\Z$. Already on $C_8\times C_4\times C_2$, two categories in one
+Morita class have different fourth indicators. One has eight
+values $i$ and eight values $-i$, while every fourth indicator
+of the other is real. Both sums are $16$. We determine exactly
+which abelian groups admit such a distinction. We also prove
+that no group of smaller order admits one.
+
+\needspace{15\baselineskip}
+\begin{theorem}\label{thm:classification}
+For a finite abelian group $G$ the following are equivalent.
+\begin{enumerate}
+\item All categorically Morita equivalent pointed fusion categories
+with group $G$ have equal multisets $\mathcal I$.
+\item For pointed fusion categories with group $G$, the modular
+data of the center determine $\mathcal I$.
+\item For every prime $p\mid |G|$, the primary group $G_p$ is
+a direct sum of cyclic groups of the same order or has the form
+\[
+ G_p=C_{p^a}^{\,m}\oplus C_{p^b}^{\,n},
+ \qquad 1\le a<b,\qquad \min\{a,b-a,m,n\}=1 .
+\]
+\end{enumerate}
+Whenever this condition fails, two categories with braided equivalent
+pointed centers have different indicator multisets
+at a single index.
+\end{theorem}
+
+\begin{corollary}\label{cor:smallest}
+For abelian $G$ the order of any group admitting a distinction
+must be divisible by the sixth power of a prime. At order $p^6$
+the unique such group is $C_{p}\times C_{p^2}\times C_{p^3}$.
+Among abelian groups the least possible order is $64$ and
+the least odd order is $729$.
+\end{corollary}
+\begin{proof}
+Three distinct positive exponents have sum at least $1+2+3$.
+With two distinct exponents, failure requires both to occur
+at least twice and to be at least $2$ and $4$ respectively.
+Their sum with multiplicities is then at least $12$.
+\end{proof}
+
+Categorical Morita equivalence is equivalent to braided
+equivalence of the Drinfeld centers \cite[Theorem~3.1]{ENOext}.
+Mason and Ng \cite[Theorem~13.8]{MN} treated the case of
+homocyclic $p$-groups for odd $p$ with commutative twisted doubles,
+recovering the cohomology class up to automorphism from the
+metric group. Uribe \cite{Uribe} gave cohomological
+criteria for Morita equivalence of pointed categories.
+Mignard and Schauenburg \cite{MS} classified pointed categories
+of rank less than $32$ up to Morita equivalence.
+Our question concerns the indicators in the original category
+as the associator varies within a single Morita class.
+
+The regular indicator at index $m$ is the sum of the simple
+indicators. The indicator formula expresses it directly in terms
+of the center. To separate the individual values we need their
+higher moments. The obstruction is that multiplying the index by
+$p$ can bring in new elements of larger order. At a missing
+intermediate order, we instead vary one cyclic coordinate in a
+quadratic Gauss sum. The two orders at the ends of this variation
+can be read from the center. At the prime two an endpoint sum
+can vanish, so we also use a trace of powers of the double
+braiding. The interpolation formula in
+Lemma~\ref{lem:interpolation} shows that these two measurements
+suffice. Sections~\ref{sec:three} and~\ref{sec:repeated-pair}
+give explicit families outside the range of the reconstruction.
+
+Theorem~\ref{thm:local-small} extends the lower bounds of
+Corollary~\ref{cor:smallest} to arbitrary groups, and
+Proposition~\ref{prop:nonabelian-sharp} realizes equality at
+each prime with a nonabelian group. The lower bound uses Uribe's common quotient presentation to analyze indicator
+values over each fiber.
+
+The number of different multisets in one class is unbounded
+even at a fixed index. Over abelian groups of order $p^d$ its
+maximum at $p^k$ grows as $\Theta_k(d^{k-1})$ for $k\ge2$.
+Write $R_{p,b}(d)$ for the maximum for whole sequences on a
+group of order $p^d$ and exponent $p^b$. For fixed $b\ge3$,
+Theorem~\ref{thm:fixed-growth} gives polynomial growth of
+degree $(b-1)(b-2)/2$. Its proof varies independent moments
+on explicit pairs of extensions. When $b$ also varies,
+Theorem~\ref{thm:total-growth} gives the uniform estimate
+\[
+ \log R_{p,b}(d)\asymp b^2\log\big(1+(d-b)/b^2\big)
+             \qquad (b\ge3,\ d-b\ge3).
+\]
+Thus the maximum over exponents is exponential in $d$.
+To attain this rate we use a family of matrices whose consecutive
+minors carry independently selectable bits. Varying the indicator
+index makes each such minor visible while the center remains
+fixed. Section~\ref{sec:noninvertible} detects
+the same distinctions on a single orbit of noninvertible simples.
+Finally, Theorem~\ref{thm:odd-marked} gives the exact criterion
+at odd order for the stronger comparison by a group isomorphism.
+Even on two cyclic factors a single Morita class can contain
+arbitrarily many distinct indicator assignments up to group
+isomorphism.
+
+\section{Two sums determined by the center}
+\label{sec:center-sums}
+
+All categories are complex. For a finite abelian group $G$ written
+additively and a normalized $3$-cocycle $\omega$, let
+$\cC=\operatorname{Vec}_G^\omega$ have associator $\omega(g,h,k)$
+from $(gh)k$ to $g(hk)$. These categories exhaust the pointed
+fusion categories with group $G$ up to equivalence. The spherical
+structure with positive dimensions is canonical. Write
+$C_n=\Z/n\Z$, take representatives $0,\ldots,n-1$ and set
+\[
+ e(t)=\exp(2\pi i t),\qquad [x,y]_n=\left\lfloor\frac{x+y}n\right\rfloor,
+ \qquad G[m]=\{g\in G:mg=0\}.
+\]
+The $m$th Frobenius--Schur indicator $\nu_m(g)$ is the trace of
+cyclic rotation on $\Hom(\one,g^{\otimes m})$. This space is zero
+off $G[m]$ and one-dimensional on $G[m]$.
+
+Write $X,Y,Z$ for simple objects in the Drinfeld center, $d_Y$
+for dimension, $\theta_Y$ for twist and $N_{YZ}^X$ for the fusion
+coefficients. The modular data determine the numbers
+\begin{align}
+ I_m&=\frac1{|G|}\sum_Y d_Y^2\theta_Y^m,\label{eq:total-row}\\
+ J_m&=\frac1{|G|^2}\sum_{X,Y,Z} d_Xd_Yd_Z N_{YZ}^X
+      \left(\frac{\theta_X}{\theta_Y\theta_Z}\right)^m .
+ \label{eq:double-row}
+\end{align}
+The second quantity is a weighted sum of traces of powers of
+the double braiding by the balancing equation. It supplies the
+size of a radical even when a quadratic Gauss sum vanishes.
+
+\begin{proposition}\label{prop:two-moments}
+For every $m\ge1$ we have
+\begin{align*}
+ I_m&=\sum_{g\in G[m]}\nu_m(g),\\
+ J_m&=\sum_{g,h\in G[m]}
+       \frac{\nu_m(g+h)}{\nu_m(g)\nu_m(h)}.
+\end{align*}
+If $\nu_m=e(q)$ on $G[m]$ for a quadratic form $q$ with
+polarization $B$, then
+$J_m=|G[m]|\,|\operatorname{rad}B|$.
+\end{proposition}
+
+\begin{proof}
+Each central simple $Y$ is supported in a single degree $g$,
+since half-braidings preserve the components in the abelian grading.
+Write $Y\mid g$ in this case. Its underlying object is $d_Y$
+copies of $g$. The adjoint to the forgetful functor takes $g$
+to an object of dimension $|G|$, so $\sum_{Y\mid g}d_Y^2=|G|$.
+By the indicator formula of Ng and Schauenburg
+\cite[Theorem~4.1]{NS},
+\begin{equation}\label{eq:fiber}
+ \nu_m(g)=\frac1{|G|}\sum_{Y\mid g} d_Y^2\theta_Y^m .
+\end{equation}
+This proves the first identity. If $mg=0$ the trace on the
+rotation line has modulus one. The right side is a convex
+combination of unit complex numbers, so $\theta_Y^m=\nu_m(g)$
+for every $Y\mid g$.
+
+Fix degrees $g,h$ and sum over $Y\mid g$, $Z\mid h$. For a character $\chi\in\widehat G$,
+the corresponding invertible central object over zero satisfies
+$\theta_{\chi Y}=\chi(g)\theta_Y$. If $N_{YZ}^X\ne0$, then
+$X\mid g+h$. Permuting $(X,Y,Z)$ by $(\chi X,\chi Y,Z)$
+preserves the dimensions and fusion coefficients and multiplies
+the summand of \eqref{eq:double-row} by $\chi(h)^m$.
+The sum over these degrees therefore vanishes unless $mh=0$.
+Permuting $X,Z$ in the same way gives $mg=0$. In the remaining
+degrees the phase has the asserted value. Summing first over $X$
+uses $\sum_X d_XN_{YZ}^X=d_Yd_Z$, and the fiber dimension identity
+finishes the calculation. The radical formula follows by character
+orthogonality.
+\end{proof}
+
+For $g$ of order $n$ we have
+\begin{equation}\label{eq:cyclic-ind}
+ \nu_n(g)=\prod_{j=0}^{n-1}\omega(g,jg,g).
+\end{equation}
+Indeed we may compute the indicator inside the cyclic subcategory
+generated by $g$. There a scalar half-braiding $c$ over $g$ exists
+because any multiplier on a cyclic group is a coboundary. In fact
+a projective lift of the generator can be rescaled to have $n$th
+power one. The half-braiding axiom gives
+$c((j+1)g)=c(jg)c(g)/\omega(g,jg,g)$. Multiplying and using
+$\theta=c(g)$ in \eqref{eq:fiber} gives the formula.
+
+For $mg=0$ we will use
+\begin{equation}\label{eq:pointed-powers}
+ \nu_m(g)^d=\nu_{m/d}(dg)\quad(d\mid m),\qquad
+ \nu_m(g)^u=\nu_{mu}(g)\quad(u\ge1).
+\end{equation}
+To see the first identity, choose a lift $z$ of $g$ in the center
+of the cyclic subcategory. Its $d$th power lifts $dg$ and has
+twist $\theta_z^{d^2}$ by homogeneity of the quadratic form
+on invertibles. Apply \eqref{eq:fiber} at the two indices.
+The second identity follows immediately from \eqref{eq:fiber}.
+
+The entire sequence of an element of order $n$ vanishes off the
+multiples of $n$ and takes the value $\nu_n(g)^u$ at $n u$.
+Thus the multiset of sequences is determined by the separate
+multisets at all orders. In fact at each divisor $n$ of the exponent,
+discard the zero entries and subtract the known contributions
+of elements of proper divisor order, proceeding in increasing order.
+This recovers the sequences of exact order $n$.
+
+\section{Three cyclic orders and hyperbolic centers}\label{sec:three}
+
+For $p$ prime let $H_j$ be the hyperbolic metric group
+$C_{p^j}^2$ with quadratic form $(u,v)\mapsto e(uv/p^j)$.
+The next family gives a counterexample on every group with
+three distinct cyclic orders at one prime. It also gives arbitrarily
+many different indicator multisets while the number of generators
+stays equal to three.
+
+\begin{theorem}\label{thm:three}
+For every prime $p$ and integers $0<a<b<c$, put
+\[
+ G=C_{p^c}\times C_{p^b}\times C_{p^a},\qquad
+ d=\min(a,b-a,c-b).
+\]
+There are at least
+\[
+ 1+\sum_{s=1}^d
+   \big|(\Z/p^s\Z)^\times/((\Z/p^s\Z)^\times)^2\big|
+\]
+pointed categories on $G$ with pairwise distinct multisets of
+$p^b$th indicators, all Morita equivalent to the untwisted
+pointed category on $C_{p^{a+c}}\times C_{p^b}$.
+\end{theorem}
+
+\begin{proof}
+Write $g=(x,y,z)$ and use primes for the coordinates of $g',g''$.
+Put $X=x/p^c$, $Y=y/p^b$, $Z=z/p^a$ with the same convention
+for primed variables. Choose either $(s,u)=(0,0)$ or
+$1\le s\le d$ with $u$ prime to $p$. Use the associator
+\[
+ \omega_{s,u}(g,g',g'')=
+ e\left((p^{b-a}X+up^{b-a-s}Y)[y',y'']_{p^b}
+                    +Y[z',z'']_{p^a}\right).
+\]
+The exponent pairs characters in the first argument with integral
+carry cocycles in the other two. A lift of $g$ has half-braiding
+with $g'$ equal to $e((p^{b-a}X+up^{b-a-s}Y)Y'+YZ')$.
+Indeed the quotient of its values at $g',g''$ by its value at
+$g'+g''$ is exactly $\omega_{s,u}(g,g',g'')$, as required by
+the half-braiding axiom since the cocycle is symmetric in the
+last two arguments. Multiplication by characters gives all lifts.
+Thus the center is pointed and the specified lift has twist $e(Q(g))$
+with
+\[
+ Q(g)=p^{b-a}XY+up^{b-a-s}Y^2+YZ .
+\]
+Here we use that the positive twist of an invertible central simple
+is its self-braiding \cite[\S8.4 and \S8.10]{EGNO}.
+By \eqref{eq:fiber}, a nonzero $p^b$th indicator requires
+$x=p^{c-b}r$ and then equals
+\begin{equation}\label{eq:three-distinction}
+ \nu_{p^b}(g)=e\left(\frac{y(r+z)}{p^a}
+                        +\frac{uy^2}{p^{a+s}}\right).
+\end{equation}
+The largest order attained is $p^{a+s}$. For $s>0$ it is attained
+exactly when $p\nmid y$. The exponents of the corresponding
+primitive roots, reduced modulo $p^s$, form precisely the square
+class of $u$. Taking one $u$ from each class gives the stated count.
+
+We now identify the centers. Write $q$ for the additive form of
+the center and $\beta$ for its polarization. Denote the displayed
+lifts of the coordinate generators by $E_x,E_y,E_z$ and the dual
+characters by $H_x,H_y,H_z$. The characters are isotropic and
+$\beta(E_i,H_j)$ is zero for $i\ne j$ and the reciprocal of the
+coordinate order for $i=j$. The cross terms between the lifts are
+\[
+ \beta(E_x,E_y)=p^{-a-c},\qquad
+ \beta(E_y,E_z)=p^{-a-b},\qquad \beta(E_x,E_z)=0 .
+\]
+Only $E_y$ can have nonzero quadratic value, namely
+$q(E_y)=u p^{-a-b-s}$. Put
+\begin{align*}
+ U&=E_x, &V&=E_y-up^{c-b-s}E_x,\\
+ W&=E_z-p^{c-b}E_x, &T&=H_x-p^a V+up^{a-s}E_z .
+\end{align*}
+All coefficients are integral by the bounds on $s$.
+The subtraction in $V$ makes it isotropic, and the corrections in
+$W,T$ make them orthogonal to $U,V$. Moreover $q(W)=0$ and
+\[
+ q(T)=-p^a\beta(H_x,V)-up^{2a-s}\beta(V,E_z)
+     =up^{a-b-s}-up^{a-b-s}=0 .
+\]
+The remaining pairings are
+$\beta(U,V)=p^{-a-c}$ and $\beta(W,T)=-p^{-b}$.
+Pairing any linear relation with these four generators forces
+its coefficients to be multiples of
+$p^{a+c},p^{a+c},p^b,p^b$, respectively. The product of these
+moduli is $|G|^2$, so the residue tuples exhaust the center
+without repetition. In particular the four elements have the
+indicated orders. The pairs $(U,V)$ and $(W,-T)$ therefore give
+$H_{a+c}\perp H_b$.
+
+This is the metric group of the center of the untwisted pointed
+category on $C_{p^{a+c}}\times C_{p^b}$. The classification
+of pointed braided categories by metric groups
+\cite[Theorem~8.4.9]{EGNO} gives the claimed equivalence of
+centers and hence Morita equivalence.
+\end{proof}
+
+For $(a,b,c)=(l,2l,3l)$ the bound is $2l+1$ at every odd prime.
+At $p=2$ the indices of the square subgroups at levels $1,2$
+and $s\ge3$ are $1,2,4$, respectively. Hence the bound tends to
+infinity also at two. The distinction persists after adjoining any
+finite abelian direct factor with trivial associator, since the
+additional indicators are zero or one and the unit contributes one.
+
+For $p=2$ and $(a,b,c)=(1,2,3)$,
+\eqref{eq:three-distinction} gives
+\[
+ \begin{array}{c|rrrrr}
+  (s,u)&0&1&-1&i&-i\\ \hline
+  (0,0)&32&24&8&0&0\\
+  (1,1)&32&16&0&8&8
+ \end{array}
+\]
+where the entries count simples with the indicated fourth indicator.
+In both cases the sum is $16$.
+
+\section{Two repeated cyclic orders}\label{sec:repeated-pair}
+
+\begin{theorem}\label{thm:repeated-pair}
+Let $p$ be any prime, $a\ge2$ and $b\ge a+2$. Put
+$d=\min(a,b-a)$ and $t=\lfloor d/2\rfloor$. On
+$(C_{p^b}\times C_{p^a})^2$ there are at least $t+1$ unitary
+pointed categories with pairwise different multisets of
+$p^{a+t}$th indicators in one Morita class.
+Their common center is pointed.
+\end{theorem}
+
+\begin{proof}
+Write $g=(x,y,r,s)$ in the displayed order and set
+$X=x/p^b$, $Y=y/p^a$, $R=r/p^b$, $S=s/p^a$. For
+$\epsilon\in\{0,1,p,\ldots,p^{t-1}\}$ take
+\[
+ \omega_\epsilon(g,g',g'')=
+ e\left(p^d X[r',r'']_{p^b}
+         +(\epsilon X+Y)[s',s'']_{p^a}\right).
+\]
+As in Section~\ref{sec:three}, the lifts with half-braiding
+$e(p^d XR'+(\epsilon X+Y)S')$ have twist $e(Q_\epsilon(g))$,
+where
+\[
+ Q_\epsilon(g)=p^d XR+\epsilon XS+YS.
+\]
+Multiplying by characters exhausts the center. For $k=p^{a+t}$
+a nonzero indicator requires $x=p^{b-a-t}u$ and $r=p^{b-a-t}v$.
+The indicator is then
+\[
+ e\left(\frac{uv}{p^{a+t-d}}+
+         \frac{\epsilon us}{p^a}+\frac{ys}{p^{a-t}}\right).
+\]
+Since $d\ge 2t$, the largest order attained is
+$p^{a-\min(t,v_p(\epsilon))}$ with $v_p(0)=\infty$.
+For $\epsilon\ne0$ take $u=s=1$ and $v=y=0$.
+For $\epsilon=0$ take $u=v=0$ and $y=s=1$.
+This gives $t+1$ distinct maxima.
+
+For the centers use the lift and character notation of
+Section~\ref{sec:three}. The complementary subgroups
+\[
+ L=\langle E_x,E_y,H_r,H_s\rangle,\qquad
+ L'=\langle E_r,E_s,H_x,H_y\rangle
+\]
+are isotropic. Their respective images under the forgetful map
+lie in complementary coordinate pairs. The kernel on $L$ is
+$\langle H_r,H_s\rangle$, by the relations
+\[
+ p^b E_x=p^dH_r+\epsilon H_s,\qquad p^a E_y=H_s
+\]
+obtained by pairing with all coordinate lifts. The analogous
+statement holds for $L'$. Thus both have order $p^{2a+2b}$.
+The perfect pairing of $L$ with $L'$ identifies the metric group
+with the hyperbolic group on $L\oplus\widehat L$.
+
+Eliminate $H_s$ and put $J=H_r+\epsilon p^{a-d}E_y$. Then
+$p^b J=0$ since $b+a-d\ge2a$. The resulting presentation is
+\[
+ p^{2a}E_y=0,\qquad p^b E_x=p^d J,\qquad p^b J=0.
+\]
+Indeed these relations alone give the required order $p^{2a+2b}$.
+The presentation is independent of $\epsilon$, so the centers
+are braided equivalent. This proves the theorem.
+\end{proof}
+
+Adjoining any finite abelian direct factor with trivial associator
+preserves the distinction since its simple indicators are zero or
+one and its unit always gives one.
+
+\section{Quadratic indicator functions on primary groups}
+\label{sec:carry-normal}
+
+The center of a pointed category can have noninvertible simples.
+For the interpolation argument we need the indicator function on
+the underlying group itself. Its deviation from a quadratic phase
+is confined to a single prime and to levels with at least three
+cyclic factors.
+
+Write $G=\bigoplus_r C_{N_r}$ in prime-power cyclic factors and put
+$d_{rs}=\gcd(N_r,N_s)$ and $d_{rst}=\gcd(N_r,N_s,N_t)$.
+By \cite[(3.9) and Proposition~3.8]{HLYY} we may take the
+associator to be a product of the following factors, with integer
+coefficients $0\le c_{rs}<d_{rs}$ and $0\le c_{rst}<d_{rst}$.
+\begin{equation}\label{eq:carry-representatives}
+ e\left(\frac{c_{rs}g_s}{N_s}[h_r,w_r]_{N_r}\right)
+ \quad(r\le s),\qquad
+ e\left(-\frac{c_{rst}g_t h_s w_r}{d_{rst}}\right)
+ \quad(r<s<t).
+\end{equation}
+Here $g,h,w$ are the three arguments. Changes by a coboundary
+preserve the indicators with their group labels. The coefficients
+mixing distinct primes vanish. Thus the associator separates over
+the primary components, and so does the indicator of every simple.
+
+Fix $G_p$ and write $N_r=p^{a_r}$ on this component. Put
+\[
+ Q(X)=\sum_{r\le s} c_{rs} X_r X_s .
+\]
+For $g\in G_p[p^i]$ define the integral coordinates
+$X_r=p^i g_r/N_r$ using integer representatives of $g_r$.
+They are well defined modulo $p^i$.
+
+\begin{lemma}\label{lem:carry-normal}
+For $i\ge1$ we have
+\[
+ \nu_{p^i}(g)=e\left(\frac{Q(X)}{p^i}\right)\varepsilon_i(g),
+ \quad
+ \varepsilon_i(g)=
+ \begin{cases}
+ 1 & p\ne2,\\
+ (-1)^{\sum_{r<s<t\,:\,a_r=a_s=a_t=i} c_{rst}g_rg_sg_t}
+       & p=2 .
+ \end{cases}
+\]
+In particular $\varepsilon_i$ is trivial if fewer than three
+cyclic factors have order $p^i$.
+\end{lemma}
+
+\begin{proof}
+Set $L=p^i$. By \eqref{eq:cyclic-ind} and
+\eqref{eq:pointed-powers} we may compute the indicator as the
+product of $\omega(g,jg,g)$ over $0\le j<L$. Indeed, the product
+for the exact order of $g$ is repeated $L/\operatorname{ord}(g)$
+times. The number of carries in coordinate $r$ is $Lg_r/N_r$,
+giving the phase $e(c_{rs}X_rX_s/L)$ for each factor of the
+first kind in \eqref{eq:carry-representatives}.
+
+The second kind contributes
+\[
+ e\left(-\frac{c_{rst}g_rg_sg_t}{d_{rst}}\frac{L(L-1)}2\right).
+\]
+As $d_{rst}$ divides each of $Lg_r,Lg_s,Lg_t$, this is one for
+odd $p$. For $p=2$, put $d_{rst}=2^d$. If $d<i$ then $L/d_{rst}$
+is even. If $d>i$, each of the three coordinates is divisible by
+$2^{d-i}$, so $Lg_rg_sg_t/d_{rst}$ is again even.
+When $d=i$, each coordinate of level greater than $i$ is even.
+The remaining triples give exactly the stated sign.
+\end{proof}
+
+Suppose in particular that $G_p=C_{p^a}^{\,m}\oplus C_{p^b}^{\,n}$
+with $a<b$. On the elements of $G_p[p^i]$, the formula becomes
+\begin{equation}\label{eq:carry-levels}
+\frac{\nu_{p^i}(g)}{\varepsilon_i(g)}
+=
+\begin{cases}
+ e(Q(x,y)/p^i)
+ & g=(p^{a-i}x,p^{b-i}y),\quad i<a,\\
+ e(Q(p^{i-a}x,y)/p^i)
+ & g=(x,p^{b-i}y),\quad a\le i\le b,\\
+ e(p^{i-b}Q(p^{b-a}x,y)/p^b)
+ & g=(x,y),\quad i>b.
+\end{cases}
+\end{equation}
+Here $x$ and $y$ range over $m$ and $n$ coordinates modulo
+$p^{\min(i,a)}$ and $p^{\min(i,b)}$, respectively. Throughout
+the open interval $a<i<b$ the sign is trivial. At either endpoint
+it disappears upon taking any even power.
+
+\section{Gauss sums along a cyclic quotient}\label{sec:interpolation}
+
+Consider $q(x)=x^2/8$ on $C_4$. The mean of $e(q)$ is $e(1/8)/2$.
+On the subgroup of order two it is zero, while on the trivial
+subgroup it is one. Thus a restriction can give zero between
+two nonzero endpoint means. The size of the radical identifies
+the step at which this cancellation can occur.
+
+\begin{lemma}\label{lem:interpolation}
+Let $U=C_{p^N}\oplus Y$ be a finite abelian $p$-group. Let
+$q:U\to\mathbb Q/\mathbb Z$ be a homogeneous quadratic form with
+polarization $B$. For $0\le t\le D\le N$ put
+\[
+ U_t=p^t C_{p^N}\oplus Y,\quad
+ S_t=\frac{1}{|U_t|}\sum_{v\in U_t}e(q(v)),\quad
+ V_t=\left(\frac{|\operatorname{rad}(B|_{U_t})|}{|U_t|}\right)^{1/2},
+ \qquad e(z)=\exp(2\pi i z).
+\]
+Set $u=\log_p(V_D/V_0)$. Then $0\le u\le D$, and for $0<t<D$,
+\begin{equation}\label{eq:interpolated}
+ S_t=
+ \begin{cases}
+ p^tS_0 & t<u,\\
+ S_D & t>u,\\
+ S_D & t=u\ \text{and}\ p^tS_0=S_D,\\
+ 0 & t=u\ \text{and}\ p^tS_0\ne S_D.
+ \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $x=(1,0)$, $R=\operatorname{rad}(B|_Y)$, and
+$M=(|R|/|Y|)^{1/2}$. The character $r\mapsto B(x,r)$ on $R$
+has order $p^h$, say. Choose $w=p^h x+y_0$ orthogonal to $Y$.
+This is possible because $B(p^h x,-)$ vanishes on $R$ and $B$
+induces a perfect pairing on $Y/R$. Write $\alpha=q(w)$ and
+$p^\lambda=\operatorname{ord}(2\alpha)$, with order one for zero.
+
+\smallskip
+\noindent\emph{Sizes of the radicals.}
+We claim that
+\begin{equation}\label{eq:rad-slope}
+ V_t=M p^{\min(0,t-h-\lambda/2)}.
+\end{equation}
+For $t\le h$, the subgroup of $U_t$ orthogonal to $Y$ is
+$\langle w,R\rangle$. Its relative size in $U_t$ is $M^2p^{t-h}$,
+as its projection to the first coordinate has image $p^h C_{p^N}$
+and kernel $R$. To find the radical, impose orthogonality also
+to $p^t x$. The image of $B(-,p^t x)$ on $R$ has order $p^{h-t}$
+and
+\[
+ p^{h-t}B(w,p^t x)=B(w,w)=2\alpha .
+\]
+Thus its image on $\langle w,R\rangle$ has order
+$p^{h-t+\lambda}$. Dividing by this order proves
+\eqref{eq:rad-slope} for $t\le h$. For $t\ge h$, replace $w$
+by $p^{t-h}w$. The subgroup orthogonal to $Y$ has relative size
+$M^2$, and the remaining character has order
+$p^{\max(0,\lambda-2(t-h))}$. This proves the formula.
+In particular $u=\min(D,h+\lambda/2)$.
+
+\smallskip
+\noindent\emph{Partial sums.}
+Average first along $Y$, writing
+\[
+ f(z)=\frac1{|Y|}\sum_{y\in Y}e(q(zx+y)).
+\]
+Translation by $r\in R$ shows that $f(z)$ vanishes unless
+$q(r)+zB(x,r)=0$ for all $r\in R$. When these identities hold,
+$|f(z)|=M$, as follows by expanding $|f(z)|^2$ and summing over
+differences in $Y$. Thus the support is empty or a single residue
+class modulo $p^h$. The empty case is immediate. As $f(-z)=f(z)$,
+there are only two possible classes.
+
+First suppose the support is zero modulo $p^h$. Translating by
+$j y_0$ and using $w\perp Y$ gives
+$f(p^h j)=f(0)e(\alpha j^2)$. Denote by $G(\eta)$ the mean of
+$e(\eta j^2)$ over a period. Then
+\begin{equation}\label{eq:partial-gauss}
+ S_t=f(0)\begin{cases}
+ p^{t-h}G(\alpha)&t\le h,\\
+ G(p^{2(t-h)}\alpha)&t\ge h .
+ \end{cases}
+\end{equation}
+If $\eta$ has order $p^d$, then
+$G(\eta)=p^{-1}G(p^2\eta)$ for odd $p$ and $d\ge2$,
+or for $p=2$ and $d\ge4$. Indeed the shifts by $p^{d-1}$ for
+odd $p$ and by $2^{d-2}$ for $p=2$ cancel all terms with
+$p\nmid j$. For $p=2$ the remaining special values at orders
+$2$ and $8$ are $0$ and $e(\eta)/2$, respectively, by direct
+summation.
+
+Let $u_*=h+\lambda/2$. The recurrence in
+\eqref{eq:partial-gauss} gives $S_t=p^t S_0$ for $t<u_*$ and
+$S_t=f(0)$ for $t>u_*$. At an integral $u_*<D$, odd $p$ or
+$\alpha=0$ gives $S_{u_*}=p^{u_*}S_0=f(0)$. In the other cases
+$p=2$ and $\alpha$ has order $2^{2l+1}$ with $l\ge0$. Then
+$S_{u_*}=0$, while $2^{u_*}S_0/f(0)$ is zero for $l=0$ and
+equals $e(2^{2l-2}\alpha)$ for $l>0$. Neither value is one.
+This proves \eqref{eq:interpolated} in this case.
+
+Finally the support may be $z_0=2^{h-1}$ modulo $2^h$, necessarily
+with $p=2$ and $h>0$. Translating as above gives
+\[
+ f(z_0+2^h j)=f(z_0)e(\alpha j^2+\beta j).
+\]
+Evenness at $j=-1$ gives $\beta=\alpha$. For $t\ge h$ we have
+$S_t=0$, and for $t<h$ we have $S_t=2^t S_0$.
+If $\lambda=0$, then $u_*=h$ and this is precisely the required
+rule. If $\lambda>0$, the mean of $e(\alpha j(j+1))$ vanishes,
+since the shift by $2^\lambda$ negates every term. Thus all the
+sums vanish, as required.
+\end{proof}
+
+\section{Recovery of the indicator sequences}
+\label{sec:recovery}
+
+\begin{proposition}\label{prop:recovery}
+Let $G$ satisfy the cyclic factor condition in
+Theorem~\ref{thm:classification}. The numbers $I_m,J_m$ for
+$m\ge1$, together with $G$, determine the multiset of whole
+indicator sequences.
+\end{proposition}
+
+\begin{proof}
+By the primary decomposition of Section~\ref{sec:carry-normal}
+it suffices to recover the multiset on each primary group $P=G_p$.
+Indeed a simple is a tuple of primary simples, and its indicators
+are the pointwise products of theirs. If $p^b$ is the exponent
+of $P$, the indicators of elements of $P$ have period dividing
+$p^{2b}$ by \eqref{eq:pointed-powers}. To compute $I_m,J_m$
+for $P$ alone, use an index congruent to $m$ modulo $p^{2b}$
+and prime to the other prime divisors of $|G|$. Only $P$ then
+contributes in Proposition~\ref{prop:two-moments}.
+For the rest of the proof all sums refer to $P$.
+
+Put $P_i=P[p^i]$ and $F_i(g)=\nu_{p^i}(g)$ on $P_i$. We seek
+the power sums of $F_i$ for $1\le i\le b$. These determine the
+multisets by Fourier inversion on the $p^i$th roots of unity,
+and hence all sequences by Section~\ref{sec:center-sums}.
+The powers prime to $p$ are immediate, since
+\[
+ \sum_{g\in P_i} F_i(g)^u=I_{up^i}\qquad(p\nmid u).
+\]
+For $i=b$ the same formula holds for all $u\ge1$. At the other
+levels it remains to determine the powers divisible by $p$.
+
+Let $p^a$ be the smallest cyclic order in $P$. If $i\le a$,
+multiplication by $p$ maps $P_i$ onto $P_{i-1}$ with constant
+fiber size. By \eqref{eq:pointed-powers},
+$F_i(g)^p=F_{i-1}(pg)$. This gives all remaining powers
+inductively from $F_0(0)=1$. This settles the case $b-a\le1$.
+If the two levels are $1,b$, then for $1<i<b$ we have
+$pP_i=p^{b-i+1}P$. For uniform $g\in P_i$ the distribution
+of $F_i(g)^p$ is therefore that of $F_b(h)^{p^{b-i+1}}$
+for uniform $h\in P$, again by \eqref{eq:pointed-powers}.
+
+\smallskip
+\noindent\textit{The intermediate levels.}
+It remains to consider
+$P=C_{p^a}^{\,m}\oplus C_{p^b}^{\,n}$ with
+$\min(m,n)=1$. Fix $a<j<b$. For $1\le r<j$ and $v\ge1$ prime to $p$,
+the desired moment is the average over $P_j$ of $F_j^{vp^r}$.
+The larger powers of $p$ give the constant one.
+By \eqref{eq:carry-levels} the desired average is
+\begin{equation}\label{eq:target-average}
+ \underset{x,y}{\operatorname{avg}}\,
+ e\left(\frac{vQ(p^{j-a}x,y)}{p^{j-r}}\right).
+\end{equation}
+All coordinates in an average may be taken uniformly modulo a
+sufficiently large common power of $p$, for instance $p^{2b}$.
+Passing to these coordinates by a surjective homomorphism changes
+neither a mean nor the relative size of the radical of a pulled-back
+pairing.
+
+We will apply Lemma~\ref{lem:interpolation} on an interval
+$t_0\le t\le b-a$, starting with the subgroup at $t_0$.
+At each endpoint the phase is a pullback of $F_i^v$ for a level
+$i$ where the sign in Lemma~\ref{lem:carry-normal} is trivial.
+The two inputs at such an endpoint are known. Explicitly they are
+\begin{equation}\label{eq:endpoint-values}
+ S=\frac{I_{vp^i}}{|P_i|},\qquad V^2=\frac{J_{p^i}}{|P_i|^2}.
+\end{equation}
+The second formula uses Proposition~\ref{prop:two-moments} and
+the fact that multiplication by $v$ preserves the radical.
+For $i>b$ we use $P_i=P$. A constant phase one gives $S=V=1$.
+
+\smallskip
+\noindent\textit{One cyclic factor of smaller order.}
+If $m=1$, put $k=j-r$ and consider the means
+\[
+ S_t=\underset{x,y}{\operatorname{avg}}\,
+     e\left(\frac{vQ(p^t x,y)}{p^k}\right),
+ \qquad \max(0,k-a)\le t\le b-a .
+\]
+Only the single coordinate $x$ is scaled. The desired term is
+$t=j-a$. At the left endpoint \eqref{eq:carry-levels} gives
+$F_k^v$, and at the right endpoint it gives $F_{2b-k}^v$.
+Indeed $k<b$ and $2b-k>b$. The only possible occupied endpoint
+level is $k=a$, where the multiplicity is one. Both sets of
+inputs in \eqref{eq:endpoint-values} are available.
+
+\smallskip
+\noindent\textit{One cyclic factor of larger order.}
+If $n=1$, put $k=2b-j-r$ and consider instead
+\[
+ S_t=\underset{x,y}{\operatorname{avg}}\,
+     e\left(\frac{vQ(p^{b-a}x,p^t y)}{p^k}\right),
+ \qquad \max(0,k-b)\le t\le b-a .
+\]
+At $t=b-j$, homogeneity cancels a factor $p^{2(b-j)}$
+and gives \eqref{eq:target-average}. At the left endpoint the
+phase comes from $F_{2b-k}^v$ in both cases $k\le b$ and $k>b$.
+Its level $2b-k=j+r$ exceeds $a$, and at level $b$ the
+multiplicity is one. At the right endpoint homogeneity leaves
+the denominator $p^{k-2(b-a)}$. The level $k-2(b-a)=2a-j-r$
+is strictly below $a$, giving either the corresponding $F_i^v$
+or the constant one if this level is nonpositive.
+Thus the endpoint inputs are again known.
+
+In both cases Lemma~\ref{lem:interpolation} now recovers the
+desired mean. This finishes the reconstruction.
+\end{proof}
+
+\begin{corollary}\label{cor:odd-total}
+For $G$ of odd order satisfying the cyclic factor condition,
+the regular indicators $I_m$ alone determine the multiset
+$\mathcal I$.
+\end{corollary}
+\begin{proof}
+At every endpoint used in the interpolation, the phase is
+quadratic on an odd-order group. Its restriction to the radical
+is both additive and quadratic, hence trivial. Expanding the
+squared absolute value and summing over differences now gives
+$V^2=|S|^2$. Thus \eqref{eq:endpoint-values} requires only the
+first sum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classification}]
+A braided equivalence of the centers preserves their positive
+spherical structures, hence their modular data. The modular data
+determine $I_m$ and $J_m$ by \eqref{eq:total-row} and
+\eqref{eq:double-row}. The sufficiency of the cyclic factor
+condition follows from Proposition~\ref{prop:recovery}.
+If some primary component has at least three distinct cyclic
+orders, Theorem~\ref{thm:three} supplies counterexamples.
+In the remaining excluded case that component has exactly two
+orders $p^a,p^b$, both repeated, with $a\ge2$ and $b-a\ge2$.
+Theorem~\ref{thm:repeated-pair} then applies. Adjoining the
+other cyclic factors with trivial associator preserves Morita
+equivalence and the distinction at the indicated index.
+\end{proof}
+
+\section{The least order without commutativity}
+\label{sec:local-small}
+
+The order bound extends to arbitrary groups. In this section we
+compare pointed categories by categorical Morita equivalence.
+The proof uses information about the two group extensions that
+realize this equivalence. Here $K[m]=\{k\in K:k^m=1\}$ denotes
+a set, which need not be a subgroup.
+
+\begin{theorem}\label{thm:local-small}
+Let $G$ be any finite group. Suppose that $|G|<64$, that $|G|$
+is odd and less than $729$, or that $G$ is a $p$-group of order
+at most $p^5$ for some prime $p$.
+Any two categorically Morita equivalent pointed categories on
+$G$ have the same multiset of whole indicator sequences.
+Consequently $64$ is the least order of a group admitting a
+counterexample, $729$ is the least odd order, and $p^6$ is the
+least order among $p$-groups.
+\end{theorem}
+
+\subsection{Indicators over a common quotient}
+
+Use multiplicative notation for groups, except for an abelian
+kernel $A$ and its character group $\widehat A$. By Uribe's
+criterion \cite[Theorem~3.9]{Uribe} we can present the two groups
+as
+\[
+ P=A\rtimes_F K,\qquad P'=K\ltimes_{F'}\widehat A ,
+\]
+where $P\simeq G\simeq P'$. The action of $K$ on $A$ is on the
+left and the dual action on $\widehat A$ on the right. The two
+extensions need not split. With normalized choices the associators
+are
+\begin{align*}
+ \omega((a,k),(b,h),(c,l))&=\epsilon(k,h,l)F'(k,h)(c),\\
+ \omega'((k,\chi),(h,\psi),(l,\rho))&=\epsilon(k,h,l)\chi(F(h,l)).
+\end{align*}
+Here $F,F'$ are the factor sets and $\epsilon$ is a common
+$3$-cochain on $K$.
+
+For $k^m=1$ let $N=\sum_{j=0}^{m-1}k^j$ act on $A$, with
+transpose $N^\vee$ on $\widehat A$. Put
+\[
+ f=(0,k)^m=\sum_{j=0}^{m-1}F(k^j,k),\qquad
+ f'=(k,0)^m=\sum_{j=0}^{m-1}F'(k,k^j),
+\]
+identifying the powers with elements of the respective kernels.
+The two formulas follow by multiplying on the right in $P$ and
+on the left in $P'$. Put $E=\prod_{j=0}^{m-1}\epsilon(k,k^j,k)$.
+By the cyclic formula \eqref{eq:cyclic-ind},
+\begin{equation}\label{eq:common-fiber}
+ \nu_m(a,k)=[Na=-f]\,E f'(a),\qquad
+ \nu'_m(k,\chi)=[N^\vee\chi=-f']\,E\chi(f).
+\end{equation}
+Indeed the brackets are the two conditions for the $m$th power
+to be one. When the exact order divides $m$, the product for that
+order repeats by \eqref{eq:pointed-powers}. Both identities hold
+for arbitrary groups by restriction to cyclic subgroups.
+
+Call $k$ liftable at $m$ on a given side if some lift has $m$th
+power one. If it is liftable on both sides, the nonzero indicators
+over $k$ all have the same value on both sides and occur equally
+often. Indeed for solutions $a,\chi$ we have
+$f'(a)=\chi(-Na)=\chi(f)$, and the two kernels of the norm maps
+have the same size. If only the first side admits such lifts, the
+characters on its solution coset run through a multiple of the
+roots of unity of order
+\[
+ d=\operatorname{ord}\big([f']\in
+       \widehat A/N^\vee\widehat A\big)>1.
+\]
+This follows by restricting $f'$ to $\ker N$, whose annihilator
+is $N^\vee\widehat A$. In particular the sum of $t$th powers
+over this fiber vanishes unless $d\mid t$. The converse case is
+symmetric. Over the identity, all nonzero indicators are one.
+
+It suffices to compare the sums of $t$th powers at each divisor
+$m$ of the group exponent. As in Section~\ref{sec:center-sums},
+these give the multisets at each order and then the entire
+sequences. The number of elements with $m$th power one agrees
+because the groups are isomorphic. We need consider only the
+fibers liftable on exactly one side.
+
+\subsection{Primary lift conditions}
+
+Write $k_p$ for the $p$-part of $k$ in its cyclic subgroup.
+For $p^j\Vert m$, the $p$-primary obstruction to lifting $k$
+at $m$ vanishes precisely when $k_p$ is liftable at $p^j$.
+To see this take any lift $x$ of $k$ and put $w=m/p^j$.
+Its $p$-part $x_p$ lifts $k_p$, and the $p$-part of $x^m$ is
+$(x_p^{p^j})^w$. If a lift at $p^j$ exists, then
+$x_p^{p^j}$ belongs to the image on $A_p$ of
+$\sum_{i=0}^{p^j-1}k_p^i$. Indeed $x_p^{p^j}$ is in $A_p$,
+and changing a lift adds an element in the image of this norm.
+It is fixed by $k k_p^{-1}$ since $x_p$ commutes with $x$.
+Applying $\sum_{i=0}^{w-1}(kk_p^{-1})^i$ therefore multiplies
+it by $w$. The product of the two norm operators is $N$ by the
+Chinese remainder theorem. Conversely, killing the $p$-part of
+$x^m$ gives a lift whose $p$-part has order dividing $p^j$.
+The same argument applies on the other side. Primes outside $m$
+give no obstruction since $m$ acts invertibly on the corresponding
+kernel and $x^m$ is fixed by $k$.
+
+Let $Q$ be a Sylow $p$-subgroup of $K$. For $p$-power indices
+we may test liftability on the Sylow subgroups of $P,P'$ mapping
+onto $Q$, with respective kernels $A_p,\widehat A_p$.
+Indeed any $p$-element over $Q$ lies in a Sylow subgroup of the
+preimage of $Q$. All such Sylow subgroups are conjugate by kernel
+elements, since any one of them maps onto $Q$.
+If $Q$ is cyclic, its liftable elements at a fixed $p^j$ form a
+subgroup, being closed under powers. These subgroups on the two
+sides are nested. All Sylow subgroups are conjugate, so the same
+inclusion holds for the full sets of liftable $p$-elements of $K$.
+Equality follows from the equal total numbers of lifts and the
+equal fiber sizes on their common support.
+
+Suppose $p^e\Vert |G|$ with $e\le4$. We claim that a difference
+at $p^j$ requires $e\ge3$ and an element of $K$ of order $p$.
+We may assume that $Q$ is noncyclic and $A_p$ is nontrivial, so
+$e\ge3$. If $Q$ contains elements of order at least $p^2$, it
+has order $p^3$ and exponent $p^2$, and $|A_p|=p$.
+All cyclic subgroups of order $p^2$ intersect in the same subgroup
+of order $p$, since each pair intersects nontrivially.
+The kernel $A_p$ is central in the Sylow group. Over a generator
+of the common subgroup, the $p$th power of any lift is independent
+of the lift. Thus the lifts of elements of order $p^2$ either all
+have order $p^2$ or all have order $p^3$. The latter occurs exactly
+when the Sylow group has exponent $p^3$. This agrees on the two
+sides and proves the claim.
+
+For a $p$-group, any difference confined to elements $k$ of order
+$p$ is harmless. The powers with $p\nmid t$ sum to zero in each
+one-sided fiber by \eqref{eq:common-fiber}. For $p\mid t$, every
+nonzero entry there has $p$th power one since $x^p$ belongs to the
+kernel and $\nu_{p^j}(x)^p=\nu_{p^{j-1}}(x^p)$. Their total
+numbers agree. This proves the theorem for $p$-groups with $e\le4$.
+
+\subsection{The mixed orders}
+
+Suppose $|G|$ has more than one prime divisor and is either less
+than $64$ or odd and less than $729$. All prime valuations are at
+most four. The only orders with a cube divisor are $p^e q$ with
+$e=3$ or $4$ and $q$ a different prime, and $3^3\cdot5^2=675$.
+Indeed in the odd case a cofactor prime to $3$ accompanying $3^3$
+is less than $27$, and a cofactor accompanying $5^3$ is less
+than $6$. Write $p=3,q=5$ in the exceptional case.
+By the primary lift conditions, in a one-sided fiber at $m$ the
+$p$-part of
+$k$ has order $p$, and the order $d$ of the character in
+\eqref{eq:common-fiber} is a nontrivial power of $p$.
+Again only $p\mid t$ needs consideration.
+
+Group these fibers by $k_q$. For every lift $x$ with $x^m=1$,
+the $p$-part of $x^p$ belongs to the kernel. Hence
+\[
+ \nu_m(x)^p=\nu_{m/p}(x^p)=\nu_{m/p}(x_q^p).
+\]
+The second equality follows by splitting the cyclic subgroup of
+$x^p$ into its primary factors as in Section~\ref{sec:carry-normal}.
+The last value is common to both groups and depends only on $k_q$.
+Indeed $k_q^p$ has lifts at $m/p$ on both sides by the $q$-Sylow
+condition, so \eqref{eq:common-fiber} applies.
+
+For fixed $k_q$ we claim that the total counts of elements $x$
+with $x^m=1$ and this prescribed projection of $x_q$ agree.
+If $q$ does not divide $|K|$, this is the full count. At order
+$p^e q$, it remains to consider $q\mid |K|$. Then $x_q=1$
+exactly when $k_q=1$, and the remaining counts are uniform over
+nonidentity $q$-elements of $K$. Indeed any two such elements are
+conjugate to powers of each other. Conjugation and raising to an
+exponent prime to $|G|$ are bijections of the set of elements
+with $m$th power one. Any nonzero residue modulo $q$ can be used
+for the latter by the Chinese remainder theorem.
+
+At order $675$ the Sylow $5$-subgroup $D$ is normal, since the
+number of conjugates divides $27$ and is one modulo five.
+The group is the semidirect product of $D$ by a Sylow $3$-subgroup.
+The action is trivial for $D=C_{25}$, and for $D=C_5^2$ its
+image has order one or three since
+$|\operatorname{GL}_2(\mathbb F_5)|=480$. In the direct product
+case the count is the product of the $3$-part count and the
+fiber size of $D[m]\to D/A_5$ at $k_5$. These are the same on
+both sides. Indeed for cyclic $D$ the image is the unique subgroup
+of its order and the kernel has order $\gcd(m,|A_5|)$. For
+elementary abelian $D$ the domain is either trivial or all of $D$.
+
+A nontrivial action of order three on $C_5^2$ is irreducible,
+since $X^2+X+1$ has no root over $\mathbb F_5$. Thus $A_5$
+is either all of $D$ or trivial. The first case is settled.
+In the second, $D$ maps isomorphically onto the Sylow
+$5$-subgroup of $K$. Every nonidentity element of $D$ has the
+same centralizer, the kernel of the action on $D$. Hence the
+number of choices for the commuting $3$-part of $x$ is the same
+for every nonidentity $x_5$ of order dividing $m$. The count
+for $x_5=1$ agrees by the group isomorphism. This proves the
+claim in all cases.
+
+Subtracting the common fibers gives equal counts in the one-sided
+fibers for each $k_q$, and hence equality of the remaining moments.
+
+\subsection{Groups of order \texorpdfstring{$p^5$}{p to the fifth power}}
+
+We are left with $|G|=p^5$, noncyclic $K$, and nontrivial $A$.
+If $K$ has exponent $p$ the preceding argument for order $p$
+already applies. Thus $|K|$ is $p^3$ or $p^4$.
+
+\smallskip
+\noindent\emph{Kernel of order $p$.}
+Suppose $|K|=p^4$. The kernel is central on both sides.
+If $K$ has exponent $p^3$, every cyclic subgroup of order at
+least $p^2$ meets a fixed cyclic subgroup of order $p^3$
+nontrivially. All these cyclic subgroups therefore contain the
+same subgroup of order $p$. As above, the exponent of $G$ tells
+whether its generators have lifts of order $p$. This decides
+liftability for every element of order at least $p^2$.
+
+Suppose then that $K$ has exponent $p^2$. For any $u$ of order
+$p^2$, the element $u^p$ is central. Otherwise its centralizer
+contains $\langle u\rangle Z(K)$ of order at least $p^3$, since
+$\langle u\rangle\cap Z(K)=1$. The centralizer would have index
+$p$ and be the abelian group $C_{p^2}\times C_p$. Its characteristic
+subgroup of $p$th powers would be normal of order $p$ in $K$,
+hence central, a contradiction.
+
+The only new index is $m=p^2$. All elements over $K[p]$ have
+$p^2$th power one. Suppose a fiber over $k$ of order $p^2$
+is liftable only on the first side. Then $P'$ and hence $P$ have
+exponent $p^3$. Choose $U\in P$ of order $p^3$ and put $R=U^p$.
+Its image $r$ is central of order $p$ in $K$, and $R^p$ generates
+$A$. For any $x$ over $k$ the indicators over $xA$ are distinct
+by \eqref{eq:common-fiber}, since the nontrivial character has
+order $p$. Therefore $x$ commutes with $R$. Indeed $RxR^{-1}$
+belongs to $xA$, and conjugation preserves indicators by the
+inner tensor autoequivalence.
+
+Multiplication by $R$ now permutes the lifts in all first-side-only
+fibers. We have $(kr)^p=k^p$, and $k^p$ has no lift of order $p$
+on the second side, since the $p$th powers of lifts of $k^p$
+are independent of the lift. Thus $kr$ still has order $p^2$
+and is liftable only on the first side. Along this permutation
+\[
+ \nu_{p^2}(xR^i)^p=\nu_p\big(x^p(R^p)^i\big).
+\]
+The right side runs uniformly through a coset of all $p$th roots
+of unity by \eqref{eq:common-fiber} at $k^p$. Consequently all
+moments with $p\mid t$ but $p^2\nmid t$ cancel. The same holds
+on interchanging the two sides. Powers prime to $p$ already cancel
+and powers divisible by $p^2$ simply count the nonzero entries.
+
+\smallskip
+\noindent\emph{Kernel of order $p^2$.}
+Here $|K|=p^3$ and its exponent is $p^2$. All its cyclic subgroups
+of order $p^2$ contain the same subgroup $T$ of order $p$. The
+action on either kernel has exponent dividing $p$, since a Sylow
+$p$-subgroup of $\operatorname{Aut}(C_{p^2})$ or
+$\operatorname{GL}_2(\mathbb F_p)$ has order $p$. In particular
+$T$ acts trivially. If $A$ is elementary abelian, the $p$th power
+of a lift of a generator of $T$ is independent of the lift.
+Whether it is trivial is detected by the exponent of $G$, which
+is $p^2$ in the trivial case and $p^3$ otherwise. This settles
+all fibers over elements of order $p^2$.
+
+Let $A$ be cyclic of order $p^2$. If a generator of $T$ has no
+lift of order $p$, the $p$th power of each lift lies outside
+$pA$ and has order $p^2$. This is equivalent to $G$ having
+exponent $p^4$, so occurs on both sides or neither. In the former
+case all lifts over elements of order $p^2$ have order $p^4$.
+In the latter case all have order dividing $p^3$, and we need
+only compare the index $p^2$.
+
+We claim that the total numbers of lifts at $p^2$ over $K[p]$
+agree. When $p$ is odd the norm at an element of order $p$ acts
+on $A$ by multiplication by $p$. Indeed the action is by
+$1+cp\bmod p^2$, and summing its first $p$ powers gives $p\bmod
+p^2$. Thus such a fiber admits a lift at $p^2$ exactly when it
+admits a lift at $p$. In this case all $p^2$ lifts work at $p^2$
+and exactly $p$ work at $p$. The total at $p$ is the same for
+both groups, proving the claim.
+
+For $p=2$ let $K_0$ be the kernel of the action on $C_4$, the
+same for the dual action. Over involutions in $K_0$ the preceding
+count applies. Outside $K_0$ the action is inversion, so a lift
+has square fixed by inversion in $C_4$ and has order dividing
+four. Hence the claim follows if all involutions belong to $K_0$,
+or if the only involution in $K_0$ is the generator of $T$,
+which already has a lift of order two.
+
+The remaining case has $K$ dihedral of order eight and $K_0$
+a four-group. Indeed the other noncyclic groups of order eight
+and exponent four are $C_4\times C_2$ and the quaternion group.
+The two reflections of $K_0$ are conjugate. Choose reflections
+$y\in K_0$ and $z\notin K_0$ generating $K$ and lifts $Y,Z$.
+If $Y^2$ generates $A$, then $Y,Z$ generate $P$ and the two
+reflections in $K_0$ have no lifts at four. Otherwise
+$Y^2,Z^2,(YZ)^4\in 2A$, using inversion for $Z$ and liftability
+of $T$ at two for the last relation. Thus $P/2A$ is the direct
+product $K\times C_2$. Indeed the images of $Y,Z$ satisfy the
+dihedral presentation and give a section, and the kernel is
+central. This quotient needs three generators by its elementary
+abelian quotient of rank three. The alternatives are therefore
+distinguished by the minimum number of generators of $P$, the
+same for $P'$. This proves the claim also at two.
+
+Finally the claim and the total count at $p^2$ give equal numbers
+of lifts at $p^2$ over elements of order $p^2$. They are uniform
+over the possible values $k^p\in T\setminus\{1\}$ by taking
+powers prime to $p$. After removing the common fibers the same
+count equality holds. In the remaining fibers
+$\nu_{p^2}(x)^p=\nu_p(x^p)$ depends only on $k^p$, since $T$
+admits lifts at $p$ on both sides. In fibers over $K[p]$ this
+$p$th power is one. All moments divisible by $p$ now agree, and
+those prime to $p$ agree by \eqref{eq:common-fiber}. This completes
+the proof of Theorem~\ref{thm:local-small} by
+Theorem~\ref{thm:three}.
+
+\subsection{Nonabelian groups at the least prime-power order}
+\label{sec:nonabelian-sharp}
+
+The lower bound is attained even among nonabelian groups. In the
+following family the ratio of the two largest indicator orders
+is unbounded as the group varies.
+
+\begin{proposition}\label{prop:nonabelian-sharp}
+For every prime $p$ and integer $l\ge1$ there is a nonabelian
+group of order $p^{6l}$ carrying Morita equivalent pointed
+categories in which the largest orders of the nonzero
+$p^{2l}$th indicators are $p^l$ and $p^{2l}$, respectively.
+\end{proposition}
+
+\begin{proof}
+Put $n=p^l$ and $N=n^2$. Take $A=C_N$ and $K=C_N^2$ with
+trivial action, identifying $b\in C_N$ with the character
+$a\mapsto e(ab/N)$ of $A$. For $g=(x,y)$ and $h=(x',y')$
+in $K$ use the two factor sets
+\[
+ F(g,h)=n\big([x,x']_N+yx'\big),\qquad
+ F'(g,h)=n\big([y,y']_N+xy'\big).
+\]
+They are $2$-cocycles by the carry identity and bilinearity.
+Swapping $x,y$ identifies the two extensions. The commutator
+of the coordinate lifts has order $n$, so their common group
+is nonabelian. Both factor sets take values in the subgroups
+of multiples of $n$, which annihilate each other. Thus
+$F'\wedge F=1$, and Uribe's criterion permits the common cochain
+\[
+ \epsilon(g,h,k)=e\left(\frac{x}{N}[x',x'']_N\right),
+ \qquad k=(x'',y''),
+\]
+which is itself a $3$-cocycle.
+
+At $m=N$ the powers in \eqref{eq:common-fiber} are
+$f=nx$ and $f'=ny$. Indeed the bilinear terms contribute
+$nxy\binom N2$, divisible by $N$ even when $p=2$.
+Also $E=e(x^2/N)$ and the two norm maps vanish. Thus the
+indicators on the two sides are
+\[
+ [n\mid x]\,e\left(\frac{x^2}N+\frac{ay}n\right),
+ \qquad
+ [n\mid y]\,e\left(\frac{x^2}N+\frac{bx}n\right).
+\]
+The first is zero or an $n$th root of unity, attaining order
+$n$ at $x=0$, $a=y=1$. The second attains order $N$ at
+$x=1$, $b=y=0$.
+\end{proof}
+
+\section{Sharp growth at fixed index and fixed exponent}
+\label{sec:fixed-growth}
+
+Fix a prime $p$. For each abelian group of order $p^d$ and each
+categorical Morita class, count the different multisets of
+$p^k$th indicators realized by pointed categories on that group
+in that class. Let $N_{p,k}(d)$ be the maximum of these counts
+over the groups and the classes. Define $R_{p,b}(d)$ in the same
+way for multisets of whole indicator sequences, requiring the
+group to have exponent exactly $p^b$.
+
+\begin{theorem}\label{thm:fixed-growth}
+For $k\ge2$ and $b\ge3$, as $d$ tends to infinity,
+\[
+ N_{p,k}(d)=\Theta_k\big(d^{\,k-1}\big),\qquad
+ R_{p,b}(d)=\Theta_b\big(d^{\,\binom{b-1}{2}}\big).
+\]
+The implied constants are independent of $p$. Both lower bounds
+also hold with nonabelian groups in place of abelian groups.
+The lower bound for $N_{p,k}(d)$ holds already at exponent
+$p^{k+1}$.
+\end{theorem}
+
+In particular, at exponent eight the fourth indicator alone
+admits linearly many different multisets as a function of $d$.
+Two ingredients account for the powers of $d$. Each missing
+moment has only linearly many possible values. Conversely, we
+can vary the moments at each intermediate index independently
+of the other indices.
+
+\begin{proof}
+Write $G[p^i]=\{g\in G:g^{p^i}=1\}$ and put
+\[
+ M_{i,j}=\frac{1}{|G[p^i]|}
+    \sum_{g\in G[p^i]}\nu_{p^i}(g)^{p^j}
+    \qquad (1\le j<i).
+\]
+For fixed $G$ and Morita class, these $i-1$ numbers determine
+the multiset at $p^i$. Indeed powers prime to $p$ are known from
+the regular indicators, and all remaining powers follow from
+the $M_{i,j}$ by cyclotomic Galois conjugation or are identically
+one on $G[p^i]$. At the exponent all powers are known from the
+regular indicators.
+
+\smallskip
+\noindent\emph{Upper bounds.}
+Suppose $G$ is abelian. By Lemma~\ref{lem:carry-normal} every
+$M_{i,j}$ is the mean of a homogeneous quadratic phase on
+$G[p^i]$. Indeed the possible sign at two disappears for $j\ge1$.
+Such a mean is either zero or of the form
+\begin{equation}\label{eq:range-of-moments}
+ p^{-h/2}\xi,\qquad 0\le h\le d,\quad h\in\mathbb Z,\quad \xi^8=1.
+\end{equation}
+For the absolute value, expand its square in modulus and sum
+over differences. This gives zero if the phase is nontrivial on
+the radical of its polarization, and the reciprocal of the
+radical index otherwise. For the argument, write $p^i-1$ as a sum
+of four integer squares. Left multiplication by the corresponding
+quaternion gives an integral matrix $U$ with
+$U^{\mathsf T}U=(p^i-1)I_4$. It acts bijectively on four copies
+of $G[p^i]$. By homogeneity and polarization, this change of
+variables replaces the sum of four copies of the quadratic form
+by its negative, since its values are killed by $p^i$.
+Consequently $M_{i,j}^4=\overline{M_{i,j}}^{\,4}$, giving
+\eqref{eq:range-of-moments}.
+
+There are at most $1+8(d+1)$ choices for each moment.
+One index $p^k$ requires $k-1$ moments. At exponent $p^b$ all
+sequences are recovered by using the intermediate indices
+$2\le i<b$, requiring $\sum_{i=2}^{b-1}(i-1)=\binom{b-1}{2}$
+moments in total. This proves the upper bounds.
+
+\smallskip
+\noindent\emph{Varying a prescribed set of moments.}
+Fix $i\ge2$ and $1\le s<i$. Take $N=p^i$, $A=C_N$ and
+$K=C_N^3$ with trivial action, writing $g=(x,y,z)$ and using
+primes for the coordinates of $h,l$. With $\lambda=0$ or $1$
+take
+\begin{align*}
+ F(g,h)&=p^{i-1}\big([x,x']_N+\lambda yx'\big),\\
+ F'(g,h)&=p^{i-1}\big([y,y']_N+\lambda xy'\big),\\
+ \epsilon(g,h,l)&=e\left(\frac{p^{i-s-1}x}{N}[z',z'']_N\right).
+\end{align*}
+As in Proposition~\ref{prop:nonabelian-sharp}, identify $A$
+with its dual by the standard pairing. Since $2(i-1)\ge i$,
+the factor sets annihilate each other and $\epsilon$ is a
+$3$-cocycle. The two categories from \eqref{eq:common-fiber}
+are Morita equivalent on isomorphic groups of order $p^{4i}$.
+The group is abelian for $\lambda=0$ and nonabelian for
+$\lambda=1$. The $N$th power of a lift in the first group is
+$p^{i-1}x$ in $A$ since $p$ divides $\binom N2$. Thus the
+exponent is $p^{i+1}$.
+
+At $p^i$ the nonzero indicators occur for $p\mid x$ on the
+first side and $p\mid y$ on the second. On raising the indicators
+to $p^j$ for $j\ge1$, the kernel characters disappear and the
+phase becomes $e(p^j xz/p^{s+1})$. Averaging first over $z$
+gives the two means
+\[
+ M_{i,j}^{(1)}=p^{-\max(s-j,0)},\qquad
+ M_{i,j}^{(2)}=p^{-\max(s+1-j,0)} .
+\]
+Their ratio $M_{i,j}^{(2)}/M_{i,j}^{(1)}$ is $1/p$ for
+$1\le j\le s$ and one for $j>s$.
+
+At every other index $p^t$ the corresponding moments agree
+and are nonzero. Indeed for $t<i$ write
+$(x,y,z)=p^{i-t}(X,Y,Z)$ on the $p^t$-torsion of $K$.
+The factor sets give $f=p^{i-1}X$ and $f'=p^{i-1}Y$ in
+\eqref{eq:common-fiber}. The bilinear terms vanish since
+$p$ divides both $x$ and $y$. The norm equations are solvable
+with constant fiber size because $t\le i-1$. For $j\ge1$
+the phase after powering is
+$e(p^{j+i-s-1}XZ/p^t)$ on either side.
+For $t>i$ all elements contribute, $f=f'=0$, and the phase is
+$e(p^{j+t-s-1}xz/p^i)$. Each of these bilinear phases has a
+positive mean by orthogonality.
+
+\smallskip
+\noindent\emph{Independent choices.}
+Take $r$ copies for each pair $(i,s)$ under consideration.
+In $u_{i,s}$ of those copies choose the second category and in
+the others the first, with $0\le u_{i,s}\le r$. The Deligne
+products have one group and one Morita class. The means multiply
+since the support in a product is the product of the supports.
+Relative to choosing the first category throughout, the ratio
+for $M_{i,j}$ is
+\[
+ p^{-\sum_{s=j}^{i-1} u_{i,s}} .
+\]
+Successive differences of the exponents recover every $u_{i,s}$.
+
+For the single index $p^k$ take $i=k$ and all $1\le s<k$.
+With $r=\lfloor d/(4k(k-1))\rfloor$ this gives $(r+1)^{k-1}$
+possibilities. For all sequences use $2\le i<b$ and $1\le s<i$.
+The cost in $\log_p|G|$ of one copy of every pair is
+\[
+ 4\sum_{i=2}^{b-1}i(i-1)=8\binom b3 .
+\]
+Thus $r=\lfloor d/(8\binom b3)\rfloor$ gives
+$(r+1)^{\binom{b-1}{2}}$ possibilities at exponent $p^b$ for
+$r\ge1$. In both constructions an elementary abelian direct
+factor with trivial associator fills any remaining dimension
+without changing the means. This proves the theorem.
+\end{proof}
+
+\section{A uniform bound in the order and exponent}
+\label{sec:total-growth}
+
+The degree in Theorem~\ref{thm:fixed-growth} grows quadratically
+with $b$. For varying $b$ the number of available cyclic factors
+also matters. A factor of maximal order $p^b$ already accounts
+for $b$ of the $d$ powers of $p$ in the group order. Write
+$D=d-b$ for the remainder.
+
+\begin{theorem}\label{thm:total-growth}
+Let $p$ be prime and $1\le b\le d$. If $b<3$ or $D<3$ then
+$R_{p,b}(d)=1$. Otherwise
+\[
+ \log R_{p,b}(d)
+    =\Theta\left(b^2\log\left(1+\frac{D}{b^2}\right)\right)
+\]
+with absolute implied constants. In particular, uniformly in $p$,
+\[
+    \log\left(\max_{1\le b\le d}R_{p,b}(d)\right)=\Theta(d)
+    \qquad (d\longrightarrow\infty).
+\]
+The lower bound in this last estimate holds already in the
+Morita class of an untwisted pointed category on an abelian group.
+\end{theorem}
+
+If $b<3$ there are at most two adjacent cyclic orders. If $D<3$
+there is at most one further cyclic order, of exponent level one
+or of multiplicity one. Theorem~\ref{thm:classification} applies.
+Assume henceforth that $b,D\ge3$. The upper bound follows by
+tracking the elementary divisors of the indicator pairings as the
+index increases. To prove the lower bound we use a matrix with
+many independently prescribed minors. The cyclic orders will make
+each of these minors control a particular moment.
+
+\subsection{The upper bound}
+
+Write $G=\bigoplus_{u=1}^n C_{p^{a_u}}$ with
+$a_1\le\cdots\le a_n=b$ and $\sum_u a_u=d$.
+Put $a=a_{n-1}$ and $T=\min(b,2a)$.
+Let $Q$ be the integral quadratic polynomial from
+Lemma~\ref{lem:carry-normal} and $A$ its symmetric polarization
+matrix. At $p^t$, uniform coordinates $z_u\bmod p^t$ map onto
+$G[p^t]$ by $g_u=p^{\max(0,a_u-t)}z_u$. Set
+\[
+ D_t=\operatorname{diag}\big(p^{\max(0,t-a_u)}\big),\qquad
+ A_t=D_t A D_t .
+\]
+Apart from the possible sign, the indicator phase on these
+coordinates is $q_t(z)=Q(D_t z)/p^t$ in $\mathbb Q/\mathbb Z$.
+The moments $M_{t,j}$ with $j\ge1$ are thus determined by
+the pairing $B_t=p^{-t}A_t$ on $(\mathbb Z/p^t\mathbb Z)^n$
+modulo its radical. Indeed $2q_t(z)=B_t(z,z)$, so for odd $p$
+the pairing determines $q_t$, and for $p=2$ it determines every
+$p^j q_t$ with $j\ge1$. A uniform average is unchanged on
+passing to the quotient. All other moments needed for a fixed
+Morita class are known as in Theorem~\ref{thm:fixed-growth}.
+
+Let $\lambda_1(t)\le\cdots\le\lambda_n(t)$ be the $p$-adic Smith
+valuations of $A_t$, allowing infinity for zeros. The cyclic
+orders of the quotient by the radical are $p^{l_u(t)}$, where
+\[
+       l_u(t)=\max(0,t-\lambda_u(t)).
+\]
+Each $l_u(t)$ changes by at most one from $t$ to $t+1$.
+Indeed we multiply the matrix on each side by a diagonal
+matrix with entries $1,p$. Each multiplication increases each
+finite Smith valuation by at most one and decreases none.
+For right multiplication this follows from the inclusions of
+the new image between the old image and $p$ times the old image.
+To see the comparison, reduce modulo $p^h$ for each $h$.
+The number of valuations less than $h$ is the generator rank
+of the image, monotone under inclusion since it is the dimension
+of the subgroup killed by $p$. Transposition handles the left
+multiplication.
+
+Put $n_t=\#\{u:2a_u>t\}$. The number $r_t$ of positive
+$l_u(t)$ is at most $2n_t$. Indeed the block on the remaining
+coordinates vanishes modulo $p^t$. The $n_t$ columns corresponding
+to $2a_u>t$ give at most $n_t$ generators, and the other columns
+land in a subgroup of rank at most $n_t$. Up to level $T$ we have
+\[
+ \sum_{t=1}^T n_t\le 2D+T\le4D .
+\]
+The first bound counts each of the first $n-1$ coordinates at
+most $2a_u$ times and the last at most $T$ times.
+
+Start with the zero list at $t=0$. Given the list at $t-1$,
+only its first $\min(n,2n_t)$ positions can be positive at $t$.
+Group those positions by their previous values $h=0,\ldots,t-1$
+and let $s_h$ be the sizes of the groups. Each entry changes
+by at most one. Since the list is sorted, two counts per group
+specify the new list. This gives at most
+\[
+   \prod_{h=0}^{t-1}(1+s_h)^2\le(1+2n_t/t)^{2t}
+\]
+choices.
+
+For a fixed list of cyclic orders we also need to count the
+pairings. At maximal order $p^h$, a vector with self-pairing
+of this order splits off a cyclic summand. Otherwise two vectors
+pairing to this order span a nonsingular rank-two summand of
+exponent $p^h$. Indeed the numerator matrix of their pairing
+with denominator $p^h$ has unit off-diagonal and nonunit diagonal
+entries. This second case requires $p=2$, since for odd $p$ the
+sum of the two vectors has self-pairing of maximal order.
+Continue on the orthogonal complement. For odd $p$ each cyclic
+unit has only two square classes. At two, unimodular symmetric
+blocks of size one or two are determined up to congruence by
+their entries modulo eight, or modulo $2^h$ if $h<3$. Indeed
+for $j\ge3$ the change of basis $I+2^{j-1}M^{-1}E$ carries $M$
+to $M+2^j E$ modulo $2^{j+1}$ for symmetric $E$. Lift successively.
+
+Thus at each length $h$ there are at most an absolute number $C$
+of block types. If $v_h$ is the multiplicity of $h$ in the new
+list, there are at most $(1+v_h)^C$ choices of the counts of
+these types. Their orthogonal sum determines the pairing, so
+the number of options at $t$ is at most
+\[
+ \prod_{h=1}^t(1+v_h)^C\le(1+2n_t/t)^{Ct}.
+\]
+Combining the two estimates and applying concavity of the
+logarithm with weights $t$ gives a bound for the logarithm of
+the number of possibilities through level $T$ of
+\[
+ O\left(\sum_{t=1}^T t\log(1+2n_t/t)\right)
+   =O\left(b^2\log(1+D/b^2)\right).
+\]
+Here $\sum_{t=1}^T t\le b^2$ and $z\log(1+c/z)$ increases with
+$z>0$ for $c>0$.
+
+\smallskip
+\noindent\emph{A single factor beyond the other orders.}
+If $T<b$, the last cyclic factor is unique at level $b$.
+Write its coordinate as $y$ and the other coordinates as $x_u$.
+For $T<t\le b$ every term in $q_t$ involving only the $x_u$
+is integral. The remaining phase is
+\[
+ q_t(x,y)=\frac{v y^2}{p^t}+
+              \sum_{u<n}\frac{c_u x_u y}{p^{a_u}}
+     \pmod{\mathbb Z}.
+\]
+Put $s=\max(\{0\}\cup\{a_u-v_p(c_u):u<n\})\le a$, using
+$v_p(0)=\infty$. For $j\ge1$ set $w=\max(0,s-j)$.
+Averaging first in the $x_u$ imposes $p^w\mid y$. Hence
+\[
+ M_{t,j}=p^{-w} H(t-j-2w),\qquad
+ H(h)=\underset{z\bmod p^h}{\operatorname{avg}}\,e(vz^2/p^h)
+      \quad(h>0),
+\]
+with $H(h)=1$ for $h\le0$. All positive arguments here satisfy
+$h\le b-\max(1,s)$. For each such $h$ the same formula at $b$
+gives $H(h)=M_{b,b-h}$, known from the regular indicators.
+Only $s$ is needed for the whole remaining interval. Its $a+1$
+possible values add at most $\log(1+D)$ to the logarithmic
+bound, proving the upper estimate.
+
+\subsection{Independently prescribed minors}
+
+Let $r=2m$ and let $C=(c_{uv})$ be an $r$ by $r$ matrix over
+$\mathbb F_p$. For $1\le i\le r-k+1$ write $\Delta_{i,k}$ for
+the minor in consecutive rows $i,\ldots,i+k-1$ and the first
+$k$ columns. Put $\Delta_{i,0}=1$.
+
+\begin{lemma}\label{lem:windows}
+There are at least $2^{m(m+1)/2}$ distinct patterns of vanishing
+among the $\Delta_{i,k}$, over every prime field.
+\end{lemma}
+
+\begin{proof}
+Choose the columns in order. At each odd $k$ prescribe
+$\Delta_{i,k}=1$ for odd $i$ and choose zero or one independently
+for even $i$. At each even $k$ require all minors to be nonzero.
+For fixed previous columns the minor is linear in column $k$,
+with last coefficient $\Delta_{i,k-1}$. When this coefficient is
+nonzero we can prescribe the value by working in increasing
+order of $i$. This handles all odd $k$ and the rows with nonzero
+last coefficient for even $k$.
+
+Suppose $k$ is even and $\Delta_{i,k-1}=0$. Then $i$ is even and
+the two neighboring minors of size $k-1$ are nonzero.
+As linear forms in column $k$, both $\Delta_{i-1,k}$ and
+$\Delta_{i,k}$ are nonzero and supported on rows $i,\ldots,i+k-2$,
+since their two outer coefficients vanish. On these rows the
+previous $k-1$ columns have rank $k-2$, by
+$\Delta_{i,k-1}=0$ and $\Delta_{i,k-2}\ne0$.
+Both forms annihilate those columns, so they are proportional.
+The first has already been made nonzero, and the second is
+therefore nonzero as required. The number of free binary choices
+is $m+(m-1)+\cdots+1$.
+\end{proof}
+
+\subsection{Reading the minors from indicator multisets}
+
+Take $a_u=2r+2u$, $b=4r$ and
+\[
+ G=\bigoplus_{u=1}^r C_{p^{a_u}}\ \oplus\ C_{p^b}^{\,r},
+ \qquad \log_p|G|=d_r=7r^2+r.
+\]
+Write $g=(x,y)$ in these coordinates and use primes for the
+next two arguments. Choose integer lifts of the entries of $C$.
+Use the associator
+\[
+ \omega_C(g,g',g'')=
+ e\left(\sum_{u,v=1}^r p^{u+v}c_{uv}\frac{y_v}{p^b}
+                   [x'_u,x''_u]_{p^{a_u}}\right).
+\]
+As in Section~\ref{sec:three}, the center is pointed and the
+distinguished lift has twist
+\[
+ e\left(\sum_{u,v=1}^r p^{u+v}c_{uv}
+                \frac{x_u y_v}{p^{a_u+b}}\right).
+\]
+This center is hyperbolic. The subgroup generated by the
+$x$-lifts and the dual characters of the $y$-coordinates is
+isotropic, as is the subgroup generated by the $y$-lifts and the
+dual characters of the $x$-coordinates. Together they generate
+the center, so their intersection is trivial by nondegeneracy.
+The pairing identifies each with the dual of the other.
+
+For $1\le t\le b$, substitute
+$x_u=p^{\max(0,a_u-t)}X_u$ and $y_v=p^{b-t}Y_v$ with $X,Y$
+uniform modulo $p^t$. On this support the $p^t$th indicator is
+$e(X^{\mathsf T} B_t Y/p^t)$, now with the integral matrix
+\[
+  B_t(u,v)=p^{w_u(t)+v}c_{uv},\qquad
+  w_u(t)=u+\max(0,t-a_u).
+\]
+If the Smith valuations of this matrix are
+$\lambda_1\le\cdots\le\lambda_r$, averaging the $p^j$th powers
+over the support gives
+\[
+       p^{-\sum_{u=1}^r \max(0,t-\lambda_u-j)}
+       \qquad (j\ge0)
+\]
+by orthogonality in $Y$. Successive differences of the exponents
+recover all $\max(0,t-\lambda_u)$.
+
+To test $\Delta_{i,k}$ take $t=2r+2i+k-1$. Then
+$w_u(t)=\max(u,2i+k-1-u)$. The unique set of $k$ lightest rows
+is $i,\ldots,i+k-1$, and the unique set of $k$ lightest columns
+is $1,\ldots,k$. Let $L$ be the sum of these row and column
+weights. Every $k$-rowed minor is divisible by $p^L$, and
+\[
+ \lambda_1+\cdots+\lambda_k=L
+            \quad\Longleftrightarrow\quad \Delta_{i,k}\ne0 .
+\]
+Indeed only the indicated rows and columns can attain the bound.
+When equality holds, applying the analogous lower bound to
+minors of size $k-1$ gives
+$\lambda_k\le (i+k-1)+k<t$. Thus the truncated valuations
+already decide the test. If the $k$th valuation is invisible,
+the minor must vanish.
+
+\subsection{Fixing the center}
+
+In Lemma~\ref{lem:windows} also require the last minor
+$\Delta_{r-k+1,k}$ to be nonzero for every $k$. This fixes
+one binary choice at each odd $k$, leaving $m(m-1)/2$ independent
+choices. We show that every resulting category has the same
+hyperbolic center.
+
+Let $L$ be the isotropic factor generated by the dual characters
+$H_v$ of the $y$-coordinates and the $x$-lifts $E_u$. Put
+\[
+ M=(p^{u+v}c_{uv})_{u,v},\qquad P=\operatorname{diag}(p^{a_u}).
+\]
+Pairing $p^{a_u}E_u$ with all coordinate lifts gives
+$p^{a_u}E_u=\sum_v M_{uv}H_v$, since both sides are characters.
+Together with $p^b H_v=0$ these relations have the required
+order $p^{d_r}$. Thus a relation matrix for $L$ over
+$\mathbb Z_p$ is
+\[
+ \begin{pmatrix}-M&P\\ p^b I&0\end{pmatrix}.
+\]
+The Smith valuations of $M$ are $2j$ for $1\le j\le r$.
+Indeed all its leading principal minors attain the minimal
+row and column weights by $\Delta_{1,k}\ne0$. In particular
+$p^{2r}M^{-1}$ is integral. Elementary row and column operations
+therefore split the displayed matrix into the blocks $-M$ and
+\[
+ p^bM^{-1}P
+   =\operatorname{diag}(p^{b-u})\, C^{-1}\,
+      \operatorname{diag}(p^{2r+v}),
+\]
+where $C$ now denotes the chosen integral lift.
+For each size $k$ the lightest rows in this block are the last
+$k$ and the lightest columns are the first $k$. The corresponding
+minor of $C^{-1}$ is a unit. By the complementary minor identity
+its numerator up to sign is $\Delta_{k+1,r-k}$ and its denominator
+is $\det C$. Here the empty minor is one. The Smith valuations
+of this block are consequently
+$b-(r-j+1)+2r+j=5r+2j-1$. Thus
+\[
+ L\simeq\bigoplus_{j=1}^{r}
+          \left(C_{p^{2j}}\oplus C_{p^{5r+2j-1}}\right)
+\]
+is independent of every remaining choice.
+
+\subsection{Accumulating independent choices}
+
+For each remaining binary choice we now exhibit a single moment
+whose logarithm reads that bit. This lets us add the contributions
+of many copies without having to match their elementary divisors.
+Fix odd $k$ and even $i$ with $i+k-1<r$. Set
+$t=2r+2i+k-1$ as before. For each $h$ write $L_h$ for the sum
+of the $h$ lightest row and column weights, and put
+$\Lambda_h=\lambda_1+\cdots+\lambda_h$. Both sums are zero
+at $h=0$. For $h=k-1,k+1$ the lightest rows can be chosen as
+a consecutive interval. The corresponding minor is a unit in
+$C$ since $h$ is even. Thus $\Lambda_h=L_h$ for these two $h$.
+At $k$ we have exactly
+\[
+       \Lambda_k=L_k+\delta_{i,k},\qquad
+       \delta_{i,k}=[\Delta_{i,k}=0].
+\]
+Indeed when the indicated minor vanishes modulo $p$, moving
+its row interval one place to the left gives a unit minor
+starting at odd $i-1$ and increases the weight by just one.
+
+The $k$th and $(k+1)$st lightest row weights are $i+k-1$
+and $i+k$. Consequently, with $c=i+2k$,
+\[
+ \lambda_k=c-1+\delta_{i,k},\qquad
+ \lambda_{k+1}=c+1-\delta_{i,k}.
+\]
+Since $1\le t-c<t$, the moment formula gives
+\[
+       M_{t,t-c}=p^{-kc+L_k+\delta_{i,k}}.
+\]
+In particular, no other choice in this matrix affects this
+moment.
+
+Take $q$ copies of the construction. Under Deligne products
+the logarithms of the normalized means add. The above moments
+therefore read the sums of the individual bits over the $q$
+copies. Each sum can be prescribed independently from zero
+to $q$. This gives at least $(q+1)^{m(m-1)/2}$ different
+multisets with one group and one center.
+
+For $b\ge16$ and $D\ge128$, take the largest even $r$ with
+\[
+ r\le \min(b/4,\sqrt{D/8}),\qquad q=\lfloor D/d_r\rfloor .
+\]
+Then $r\ge4$, $4r\le b$, and $d_r=7r^2+r\le D$.
+Append a cyclic factor of order $p^b$ and an elementary abelian
+factor of order $p^{D-qd_r}$, both with trivial associator.
+The exponent is now exactly $p^b$, the order is $p^d$, and
+the normalized means do not change. As
+$r^2=\Theta(\min(b^2,D))$ and $q=\Theta(D/r^2)$, the logarithm
+of the count is bounded below by an absolute constant times
+$b^2\log(1+D/b^2)$. Indeed for $D\le b^2$ both quantities have
+order $D$, and for $D\ge b^2$ we have $r^2=\Theta(b^2)$.
+
+If $3\le D<128$, the group $C_p\times C_{p^2}\times C_{p^b}$
+with an elementary abelian factor of order $p^{D-3}$ gives at
+least two possibilities by Theorem~\ref{thm:three}. This suffices
+since $b^2\log(1+D/b^2)\le D$. If $3\le b<16$ and $D\ge128$,
+take the abelian construction in Theorem~\ref{thm:fixed-growth}
+at $k=2$ with $\lfloor D/8\rfloor$ copies and append the cyclic
+factor of exponent $p^b$ and the remaining elementary abelian
+factor as above. This gives a logarithmic lower bound of order
+$\log(1+D)$, as required for bounded $b$.
+
+Finally $b^2\log(1+D/b^2)\le d$ and choosing $b=\lfloor d/2\rfloor$
+gives order $d$ in the lower bound. Here the explicitly fixed
+hyperbolic center is the center of an untwisted pointed category.
+This proves Theorem~\ref{thm:total-growth}.
+
+\section{Noninvertible indicator sequences}
+\label{sec:noninvertible}
+
+The distinction persists in fusion categories with one orbit
+of noninvertible simples, even if we retain only the indicators
+of that orbit.
+
+\begin{corollary}\label{cor:noninvertible}
+For every prime $p$ and integer $l\ge1$ there are at least
+$l+1$ unitary fusion categories with identical based rings
+and braided equivalent centers, such that the indicators of
+the noninvertible simples at $2p^{2l}$ have pairwise distinct
+multisets. The simple dimensions are $1$ and
+$\varphi=(1+\sqrt5)/2$.
+\end{corollary}
+
+\begin{proof}
+Take the examples of Theorem~\ref{thm:three} with $a=l$,
+$c=b+l$ and $b=2l$ for odd $p$, $b=2l+1$ for $p=2$.
+In either case the parameter $d$ there is $l$. At $m=2p^{2l}$
+their indicator multisets are distinct. For odd $p$ the support
+is unchanged from $p^b$ and squaring permutes the $p^b$th roots
+of unity. For $p=2$ we have $m=p^b$.
+
+Tensor each category with the unitary Fibonacci category.
+Its nontrivial simple $X$ satisfies $X^2=\one+X$.
+The simples $g\boxtimes X$ form a single orbit, and the centers
+remain braided equivalent since centers commute with Deligne
+products. Indicators multiply by the tensor product description
+of the rotations.
+
+The Fibonacci center is a product of the Fibonacci category and
+its reverse \cite[8.20.12]{EGNO}. The nontrivial
+twists of the factors are $\exp(\pm4\pi i/5)$, by balancing
+$\theta^2+\varphi\theta+1=0$. Hence the indicator formula gives
+$\nu_m(X)=\varphi$ for $m\equiv0\bmod5$ and $\nu_m(X)=1$
+for $m\equiv\pm2\bmod5$. These are all possibilities for
+$m=2p^{2l}$, so the common multiplier is nonzero.
+\end{proof}
+
+\section{Matching indicators by a group isomorphism}
+\label{sec:homocyclic}
+
+An arbitrary permutation of simple objects can lose information
+about tensor products. For pointed categories a permutation
+respects the based ring exactly when it is a group isomorphism.
+Requiring this of the comparison changes the classification even
+for groups with two generators.
+
+\begin{theorem}\label{thm:odd-marked}
+Let $G$ be finite abelian of odd order. The following are equivalent.
+\begin{enumerate}
+\item Any two categorically Morita equivalent pointed categories
+on $G$ admit a group automorphism matching all indicators.
+\item The same conclusion holds whenever the centers have the
+same modular data up to relabeling.
+\item Each $G_p$ is homocyclic or has the form
+$C_{p^a}^{\,m}\oplus C_{p^b}^{\,n}$ with $1\le a<b$, where
+\[
+ \min(m,n)=1,\qquad
+ \min(a,b-a)=1\quad\text{or}\quad
+ (p,m,n,\min(a,b-a))=(3,1,1,2).
+\]
+\end{enumerate}
+Here homocyclic means a direct sum of cyclic groups of one order.
+\end{theorem}
+
+\begin{proof}
+We give the reduction and identify the local results proved
+below. By \eqref{eq:carry-representatives} the category is a
+Deligne product over primes, as is its center. The modular data
+identify the labels in each primary factor. In fact, a simple
+central label $Y$ belongs to the $p$-factor precisely when
+$\one$ occurs in $Y^{\otimes p^r}$ for some $r\ge0$.
+Within the $p$-factor, taking a high enough $p$-power kills
+the degree. The resulting tensor power is a sum of characters,
+and another $p$-power kills any one of them. In any other factor
+the occurrence of $\one$ first forces degree zero, then forces
+the character to be trivial. Thus the fusion coefficients select
+the labels, and the twists and fusion coefficients restrict to
+the corresponding factor. These determine its modular data by
+balancing with the positive dimensions.
+
+Under condition~(3), Proposition~\ref{prop:homocyclic} treats
+the homocyclic factors. Theorem~\ref{thm:classification} gives
+equality of the multisets in the two-order cases. For $b-a=1$
+or $a=1$, Propositions~\ref{prop:adjacent-marked}
+and~\ref{prop:elementary-marked} upgrade this to equality
+under a group automorphism. Proposition~\ref{prop:ternary-marked}
+uses the center directly for the exceptional case at $3$.
+The local isomorphisms combine because indicators multiply.
+This proves~(2), which implies~(1) by the center criterion.
+
+If condition~(3) fails at some prime, three distinct orders give
+the counterexamples of Theorem~\ref{thm:three}. With two orders,
+repeated factors on both sides are covered by
+Proposition~\ref{prop:repeated-marked}. The remaining failures
+are covered by Proposition~\ref{prop:marked-negative}.
+Extend each pair by trivial associators at all other primes.
+An automorphism must preserve each primary group and hence
+would give a forbidden local comparison.
+\end{proof}
+
+We write $\Z_p$ for the ring of $p$-adic integers and $v_p$ for
+its valuation, with $v_p(0)=\infty$.
+
+\subsection{Common labels and homocyclic groups}
+
+\begin{proposition}\label{prop:homocyclic}
+Let $G$ and $G'$ be isomorphic finite abelian groups, each of
+whose primary components is a direct sum of cyclic groups of
+one order. Suppose the centers of $\operatorname{Vec}_G^\omega$
+and $\operatorname{Vec}_{G'}^{\omega'}$ have the same modular
+data up to relabeling. There is a group isomorphism $T:G\to G'$
+such that
+\[
+ \nu_m(g)=\nu'_m(Tg)\qquad(g\in G,\ m\ge1).
+\]
+\end{proposition}
+
+\begin{proof}
+Identify the labels of the two centers by the given relabeling.
+The twists and fusion coefficients agree. Denote by $L=\widehat G$
+and $L'=\widehat{G'}$ the groups of invertible labels over zero
+in the two gradings, respectively, and put $I=L\cap L'$.
+Write $f:G\to\widehat I$ and $f':G'\to\widehat I$ for restriction
+of characters under biduality.
+
+We first show that a pair $(g,g')$ occurs as the two degrees of
+a single central label exactly when $f(g)=f'(g')$. This assertion
+holds for arbitrary finite abelian groups. Indeed, if $Y$ has
+these degrees, then for each $\chi\in I$ we have
+\[
+ \chi(g)=\theta_{\chi Y}/\theta_Y=\chi(g'),
+\]
+where the two evaluations use the respective realizations of
+$\chi$. Conversely, the second degree map on $L$ has kernel $I$
+and image contained in $\ker f'$. As $|L|=|G'|$ and $f'$ is
+surjective, this image is all of $\ker f'$. Take any label over
+$g$, which exists by the fiber dimension identity. If its second
+degree is $h'$, tensoring with a suitable element of $L$ leaves
+the first degree fixed and adds $g'-h'$ to the second.
+
+It remains to find an isomorphism $T$ with $f'T=f$. Work at
+one prime at a time. The two source groups are free of the same
+rank over $\Z/p^e\Z$. Modulo $p$ the surjections onto
+$\widehat I_p/p\widehat I_p$ can be identified by a change of
+basis. Lift this change of basis to a matrix $T_0$. For every
+basis vector $x$ the discrepancy $f(x)-f'T_0(x)$ lies in
+$p\widehat I_p=f'(pG'_p)$. Correct $T_0(x)$ by an element of
+$pG'_p$ mapping to that discrepancy. The resulting matrix
+remains invertible modulo $p$, hence over $\Z/p^e\Z$.
+Combining these maps yields the required $T$.
+
+Now $g$ and $Tg$ have the same order and admit a common label
+$Y$. At each multiple $m$ of that order, both indicators equal
+$\theta_Y^m$ by \eqref{eq:fiber} and its proof. Both vanish
+at every other index.
+\end{proof}
+
+\subsection{Two repeated cyclic orders}
+
+\begin{proposition}\label{prop:repeated-marked}
+Let $p$ be any prime and $1\le a<b$. On
+$G=(C_{p^b}\times C_{p^a})^2$ there are Morita equivalent
+pointed categories for which no group automorphism matches
+the indicators, even after adjoining any finite abelian direct
+factor with trivial associator.
+\end{proposition}
+
+\begin{proof}
+Use the two associators of Theorem~\ref{thm:repeated-pair}
+with $\epsilon=0,1$. The computation of their centers applies
+unchanged here, since $d=\min(a,b-a)$ satisfies
+$1\le d\le a$ and $b+a-d\ge2a$. On $G[p^a]$, write
+$x=p^{b-a}u$ and $r=p^{b-a}v$. Then
+\[
+ \nu_{p^a}(g)^{p^{a-1}}=e\big((ys+\epsilon us)/p\big).
+\]
+For $\epsilon=0$ the radical of the polarization contains
+the characteristic subgroup $pG\cap G[p^a]$, since its $y,s$
+coordinates are divisible by $p$. For $\epsilon=1$ the element
+with $u=1$ and other coordinates zero belongs to that subgroup
+but pairs nontrivially with the $s$-coordinate. This distinction
+persists on adjoining any trivial factor.
+\end{proof}
+
+\subsection{Mixed cyclic orders at odd primes}\label{sec:marked-mixed}
+
+\begin{proposition}\label{prop:marked-negative}
+Let $p$ be odd, let $G=C_{p^a}^{\,m}\oplus C_{p^b}^{\,n}$
+with $m,n\ge1$, and put $d=\min(a,b-a)$. If $d\ge2$ and
+$(p,d,m,n)\ne(3,2,1,1)$, there are two pointed categories on $G$
+with braided equivalent pointed centers for which no group
+isomorphism preserves the indicators.
+\end{proposition}
+
+\begin{proof}
+Throughout we use rational coefficients with denominators prime
+to $p$ as scalars on finite $p$-groups. In quadratic values they
+are read in $\Q/\Z_{(p)}$, identified with the $p$-primary part
+of $\Q/\Z$. We write $X=x/p^a$, $Y=y/p^b$ for the coordinates
+of a lift. Take $h=0,1$ and prescribe the quadratic form on the
+coordinate lifts by
+\[
+ Q_h=X^{\mathsf t}AX+2hp^{l-1}X^{\mathsf t}BY+
+                   p^l Y^{\mathsf t}CY .
+\]
+As in Section~\ref{sec:three}, such a form is realized by a
+carry cocycle. For a monomial $\lambda X_i Y_j$ use the factor
+$e(\lambda X_i [y_j',y_j'']_{p^b})$, and similarly for the other
+terms. The integral matrices $A,C$ are symmetric and invertible
+modulo $p$, $B$ has an entry prime to $p$, and $2\le l\le d$.
+We choose them so the two symmetric matrices
+\[
+ A_h=A-hp^{l-2}BC^{-1}B^{\mathsf t},\qquad
+ C_h=C-hp^{l-2}B^{\mathsf t}A^{-1}B
+\]
+are congruent over $\Z_p$ to $A,C$, respectively.
+
+It suffices to specify the nontrivial blocks. Other coordinates
+may be given identity forms with zero cross terms.
+If $d\ge3$ use $l=3$ and $A=B=C=(1)$.
+If $d=2$ and $p\ge5$, take $l=2$, $A=B=(1)$ and $C=(c)$
+where $c\equiv-1/3\bmod p$. Then $1-1/c\equiv4\bmod p$.
+Finally if $p=3$ and $d=2$, one side has at least two coordinates.
+If $n\ge2$, use $l=2$, $A=(1)$, $C=\operatorname{diag}(1,-1)$
+and $B=(1,1)$. If $m\ge2$ instead, exchange the two forms
+and transpose $B$. Here $BC^{-1}B^{\mathsf t}=0$ in the first
+construction and $B^{\mathsf t}A^{-1}B=0$ in the second.
+In all cases both ratios of determinants are unit squares, which
+gives the claimed congruences by reduction modulo $p$ and lifting.
+
+We verify that the centers have the same metric group.
+For a vector of character coefficients $z$ on the higher-order
+coordinates, the form on the lifts and these characters is
+$Q_h+Y^{\mathsf t}z$. Completing squares first in $Y$ and then
+in $X$ gives the orthogonal sum
+\[
+ \frac{C}{p^{2b-l}}\quad\perp\quad
+ \frac{A_h}{p^{2a}}\quad\perp\quad
+ -\frac{C_h^{-1}}{4p^l},
+\]
+where each matrix denotes the quadratic form on the cyclic
+powers of the indicated denominator. Explicitly, the three sets
+of generators in the coordinates $(x,y,z)$ are given by
+\begin{align*}
+ &(0,y,0),\qquad
+ (x,-hp^{b-a-1}C^{-1}B^{\mathsf t}x,0),\\
+ &\left(\frac{hp^{a-1}}2 A^{-1}BC_h^{-1}z,
+        -\frac{p^{b-l}}2 C_h^{-1}z,z\right).
+\end{align*}
+All are integral at $p$. Their nonsingular polarization blocks
+force at least $p^{n(2b-l)+2ma+nl}=|G|^2$ different combinations
+by pairing with a putative relation. They consequently exhaust
+the center. The displayed congruences now give isometric centers.
+
+The largest order of the polarization of $\nu_{p^b}$ on
+$G[p^a]\times G$ is invariant under all group automorphisms.
+For $h=0$ that order is at most $p^{a-l}$, since $b-a\ge l$.
+For $h=1$ the cross term evaluated at two coordinate generators
+gives order $p^{a-l+1}$. This proves the distinction.
+\end{proof}
+
+\subsection{Adjacent exponents and elementary factors}
+
+\begin{proposition}\label{prop:adjacent-marked}
+Let $p$ be odd and let
+$G=C_{p^a}^{\,m}\oplus C_{p^{a+1}}^{\,n}$, with
+$\min(m,n)=1$. For pointed categories with group $G$, equality
+of the multisets at the two indices $p^a,p^{a+1}$ suffices for
+a group automorphism matching all indicators.
+\end{proposition}
+
+\begin{proof}
+Work over $R=\mathbb Z_p$ and write the polynomial of
+Section~\ref{sec:carry-normal} as
+\[
+ Q(x,y)=
+ \begin{pmatrix}x\\y\end{pmatrix}^{\mathsf t}
+ M\begin{pmatrix}x\\y\end{pmatrix},
+ \qquad M=\begin{pmatrix}A&B\\B^{\mathsf t}&C\end{pmatrix}.
+\]
+Only $A,B$ modulo $p^a$ and $C$ modulo $p^{a+1}$ matter.
+We may use congruences by any matrix
+\[
+ S=\begin{pmatrix}U&pV\\W&Z\end{pmatrix}
+\]
+with $U,Z$ invertible, since replacing $M$ by $S^{\mathsf t}MS$
+amounts in \eqref{eq:carry-levels} to the group automorphism
+$(x,y)\mapsto(Ux+Vy,pWx+Zy)$.
+
+We split $M$ orthogonally into pure first-coordinate and pure
+second-coordinate blocks, together with planes represented by
+$p^i\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$,
+each using one coordinate of each kind. At scale $0\le i<a$
+all remaining entries are divisible by $p^i$. Divide by $p^i$
+for this step. First split off unit vectors in the $C$ block
+by orthogonalization until $C$ vanishes modulo $p$. Such vectors
+exist whenever $C$ is nonzero modulo $p$ since $2$ is a unit.
+If $B$ now has a unit entry, the corresponding pair $x_0,y_0$
+has matrix
+$\left(\begin{smallmatrix}u&v\\v&w\end{smallmatrix}\right)$
+with $v$ a unit and $w\in pR$. The polynomial
+$w+2vz+uz^2$ has a simple root at zero modulo $p$.
+Lifting it gives an isotropic $y_0+zx_0$ with $z\in pR$.
+Adding a multiple of this vector to $x_0$ makes the latter
+isotropic as well, and a unit rescaling gives the displayed plane.
+In clearing this plane from another second-coordinate vector,
+the coefficient of $x_0$ is divisible by $p$, because the
+second-coordinate space is totally isotropic modulo $p$.
+Thus every change has the allowed shape. Continue until $B$
+also vanishes modulo $p$. Unit vectors of $A$ can now be split
+off, since clearing their pairings with second-coordinate vectors
+again uses coefficients in $pR$. Iterate at the next scale.
+At scale $a$ only $C$ remains relevant.
+
+Let $A_i,C_i$ denote the unimodular blocks of the two kinds
+at scale $i$ after dividing by $p^i$, of ranks $\alpha_i,\gamma_i$,
+and let $h_i$ count the planes at that scale. Use zero ranks
+outside the indicated ranges. The two value distributions give
+the ranks and determinant square classes at each visible scale of
+\[
+ Q(x,y)\pmod {p^a},\qquad Q(px,y)\pmod {p^{a+1}},
+\]
+respectively. To see this, take the averages of $e(Q/p^j)$ at
+successive precisions $j$ up to the given precision, obtained by
+taking powers of the values. After removing the contributions
+of earlier scales, the new factor at precision $j$ is
+$\lambda^s(\det D\mid p)$ for the unimodular block $D$ of rank
+$s$ at scale $j-1$. Here $(\cdot\mid p)$ is the Legendre symbol
+and $\lambda=p^{-1}\sum_{t\bmod p}e(t^2/p)$ has absolute value
+$p^{-1/2}$. These formulas follow by counting square roots and
+using the invertible substitution $(t,u)\mapsto(t-u,t+u)$
+in the squared absolute value. Earlier factors are nonzero,
+since for a unit coefficient the normalized one-variable average
+at precision $j\ge2$ is $p^{-1}$ times that at precision $j-2$,
+by summing over the last digit. Thus both the rank and the
+square class are recovered. They determine a unimodular form
+over $R$. Indeed diagonalize it and rescale the unit entries to
+$1$ or a fixed nonsquare unit. A pair of the latter can be
+replaced by two ones, since every unit is a sum of two squares
+modulo $p$ by counting, and such a representation lifts over $R$.
+
+The two known rank sequences are therefore
+\[
+ r_i=\alpha_i+\gamma_i+2h_i \quad(0\le i<a),\qquad
+ s_i=\alpha_{i-2}+\gamma_i+2h_{i-1}\quad(0\le i\le a).
+\]
+In increasing order of $i$, the second equation gives $\gamma_i$
+from earlier data. For $i<a$, the first gives $\alpha_i+2h_i$.
+If $m=1$, then $\alpha_i\le1$, so parity separates the terms.
+If $n=1$, then $s_{i+1}-\alpha_{i-1}=\gamma_{i+1}+2h_i$
+with $\gamma_{i+1}\le1$, giving $h_i$ instead.
+In the same order the determinant classes from the second form
+give those of $C_i$, and those from the first give those of $A_i$,
+since each plane contributes determinant $-1$. The two block
+decompositions thus coincide up to the allowed transformations.
+This gives the required group automorphism.
+\end{proof}
+
+\begin{proposition}\label{prop:elementary-marked}
+Let $p$ be odd and $G=C_p^{\,m}\oplus C_{p^b}^{\,n}$ with
+$b\ge2$ and $\min(m,n)=1$. For pointed categories with group
+$G$, equality of all indicator multisets implies that a group
+automorphism matches the indicators.
+\end{proposition}
+
+\begin{proof}
+The case $b=2$ follows from Proposition~\ref{prop:adjacent-marked}.
+Put $d=b-1\ge2$. We use the matrices and the recovery of ranks
+and determinant classes from that proof. Now the allowed
+congruences and the precisions of the entries are
+\[
+ S=\begin{pmatrix}U&p^d V\\ W&Z\end{pmatrix},\qquad
+ M=\begin{pmatrix}A&B\\B^{\mathsf t}&C\end{pmatrix},
+ \qquad A,B\bmod p,\quad C\bmod p^b.
+\]
+Again $S$ acts by the group automorphism
+$(x,y)\mapsto(Ux+Vy,p^dWx+Zy)$. The distribution at index
+$p^{i+1}$ gives the ranks and determinant classes at all
+scales $0,\ldots,i$ of
+\[
+ M(i)=
+ \begin{pmatrix}p^{2i} A&p^i B\\p^i B^{\mathsf t}&C\end{pmatrix}
+ \pmod{p^{i+1}}\qquad (0\le i\le d).
+\]
+
+\smallskip
+\noindent\textit{The position of the mixed term.}
+Diagonalize $C$ over $\mathbb Z_p$. On the blocks $Y_i$ of
+scales $0\le i<d$ write its matrix as $p^i C_i$ with $C_i$
+unimodular. Group all remaining coordinates into $Y_d$ with
+matrix $p^d C_d$, allowing $C_d$ to be singular modulo $p$.
+Split off $Y_0$ by orthogonalization using $W$. On the remaining
+coordinates $C$ vanishes modulo $p$. If $B$ is nonzero there,
+it has rank one. After changing the first coordinates its mixed
+term in the polynomial is $2x_1\ell(y)$, with $\ell$ a nonzero
+linear form modulo $p$. Adding a linear function of $x$ to $y$
+using $W$ removes all terms of $A$ involving $x_1$, without
+changing $B$ modulo $p$. Denote the remaining first-coordinate
+form by $A_*$. If there is no mixed term, $A_*$ is simply the
+whole first-coordinate form after splitting off $Y_0$.
+
+Suppose that $\ell$ occurs, and let $t$ be the largest index
+with $\ell|_{Y_t}\ne0$. We can arrange that it is supported
+entirely on $Y_t$. For $0<i<t$, choose $L:Y_i\to Y_t$ so that
+$\ell(u,Lu)=0$ modulo $p$. In $Y_i\oplus Y_t$ use the two sets
+of columns
+\[
+ \binom{I}{L},\qquad
+ \binom{-p^{t-i}C_i^{-1}L^{\mathsf t}C_t}{I}.
+\]
+They are mutually orthogonal. After division by their respective
+scales the two blocks are unchanged modulo $p$, so this operation
+preserves their classes and removes the indicated component
+of $\ell$. Apply this successively at the smaller scales.
+
+If $t=d$, make $\ell$ a coordinate. Replacing $x_1$ by
+$x_1+p^d V_1y$ adjusts $C_d$ by the quadratic polynomial
+$2\ell(y)V_1y$ modulo $p$. This clears the row and column
+of that coordinate. Denote the remaining block by $C_*$.
+In all other cases put $C_*=C_d$.
+
+If $t<d$, the only further invariant needed for the mixed
+term is whether
+\[
+ c=\ell C_t^{-1}\ell^{\mathsf t}\pmod p
+\]
+is zero and, if nonzero, its square class. Indeed rescale
+$x_1$ to make two nonzero norms equal. Vectors of equal nonzero
+norm are matched by identifying their lines and orthogonal
+complements. Nonzero isotropic vectors can each be completed
+to a hyperbolic plane, and the complements again have the
+same rank and determinant class. These isometries modulo $p$
+lift to the required precision. Explicitly an error $p^j E$
+in a unimodular matrix $D$ is removed modulo $p^{j+1}$ by the
+change $I-\tfrac12p^jD^{-1}E$. These further changes congruent
+to the identity modulo $p$ leave $\ell$ fixed.
+
+\smallskip
+\noindent\textit{Recovery from the intermediate indices.}
+The scales below $d$ of $M(d)$ give the blocks $C_i$ for
+$i<d$, since its off-diagonal block is divisible by $p^d$.
+For $1\le i<d$, subtract the rank of $C_i$ from the rank at
+scale $i$ of $M(i)$, and denote the difference by $s_i$.
+Without a mixed term all these differences vanish. With a
+mixed term they satisfy
+\[
+ s_i=
+ \begin{cases}
+ 2 & i<t,\\
+ 1 & i=t,\ c\ne0,\\
+ 0 & i>t\ \text{or}\ (i=t,\ c=0).
+ \end{cases}
+\]
+Indeed for $i<t$ the mixed term gives a separate hyperbolic
+plane at scale $i$. At $i=t$ completing the square in $C_t$
+leaves the scalar $-c$ modulo $p$, also giving its square
+class by the determinant ratio when nonzero. For $i>t$
+clearing the mixed term against $p^t C_t$ leaves a term
+divisible by $p^{2i-t}$, which vanishes modulo $p^{i+1}$.
+
+Consequently the number of initial twos gives $t-1$ whenever
+a mixed term occurs. The only ambiguity is an entirely zero
+list, compatible with no mixed term or with $t=1$ and $c=0$.
+If $n=1$ the isotropic case is impossible. If $m=1$, the
+rank of $M(0)$ minus the rank of $C_0$ is at most one without
+a mixed term and is two with it. Thus all cases are separated.
+
+Finally the rank and determinant class of $A_*$ are read from
+$M(0)$ after removing $C_0$ and, when present, one hyperbolic
+plane. Those of $C_*$ are read from scale $d$ of $M(d)$ after
+removing a hyperbolic plane exactly when $t=d$. The dimensions
+of the zero summands follow from $m,n$. Hence the permitted
+congruences identify the forms, as required.
+\end{proof}
+
+\subsection{The exceptional pair at the prime three}
+
+\begin{proposition}\label{prop:ternary-marked}
+Let $p=3$ and $G=C_{p^a}\times C_{p^b}$ with $1\le a<b$ and
+$\min(a,b-a)=2$. For pointed categories on $G$ the modular
+data of the center determine the tensor equivalence class.
+In particular the indicators agree under a group isomorphism.
+\end{proposition}
+
+\begin{proof}
+Set $A=p^a$, $B=p^b$, $d=b-a$. Write $x,y$ for the generators.
+By the carry representatives a category is described by
+\[
+ M=\begin{pmatrix}u&h\\h&v\end{pmatrix},
+ \qquad u,h\bmod A,\quad v\bmod B,
+\]
+where the additive quadratic form on lifts of $(i,j)$ is
+$u i^2/A^2+2hij/(AB)+v j^2/B^2$.
+The three quantities $\nu_A(x),\nu_B(y)$ and
+$\nu_B(x+y)/(\nu_B(x)\nu_B(y))$ are $e(u/A),e(v/B),e(2h/A)$.
+Thus the indicators determine the labeled cohomology class.
+Evaluating them on new generators
+$\alpha x+p^d\gamma y,\ \beta x+\delta y$ gives the action
+\[
+ M\longmapsto S^{\mathsf t} M S,\qquad
+ S=\begin{pmatrix}\alpha&p^d\beta\\ \gamma&\delta\end{pmatrix},
+ \quad \alpha,\delta\in\mathbb Z_p^\times .
+\]
+All changes of variables below may be made over $\mathbb Z_p$
+and reduced to the stated precisions.
+
+\emph{The center.}
+In the basis of characters followed by lifts, the polar pairing
+of the center is represented modulo integral entries by $L^{-1}$,
+where
+\[
+ L=\begin{pmatrix}-2M&P\\ P&0\end{pmatrix},
+ \qquad P=\operatorname{diag}(A,B).
+\]
+Indeed the pairings of characters with lifts give $P^{-1}$
+and the lifts pair by $2P^{-1}MP^{-1}$ as in
+Section~\ref{sec:three}. The center
+is the cokernel of $L$, since its pairing is nondegenerate and
+the four elements generate. Its modular data give the pairing
+and the group law. Let $\lambda_1\le\cdots\le\lambda_4$ be the
+valuations of the Smith factors of $L$, including zeros.
+For each exponent the determinant square class of the unit part
+of the corresponding block of $L$ is also determined.
+To see this, diagonalize the symmetric matrix over $\mathbb Z_p$
+by choosing a vector whose norm has the smallest entry valuation
+and splitting off that line, possible since $p$ is odd.
+If $C$ is the metric group, the pairing multiplied by $p^{j-1}$
+on
+\[
+ C[p^j]\big/\big(C[p^{j-1}]+pC[p^{j+1}]\big)
+\]
+has precisely the reciprocal unit entries of level $j$ for $j>0$,
+viewing values of order $p$ in $\mathbb F_p$. At level zero
+use $\det L=A^2B^2$. We refer to these square classes as signs.
+
+Put $U=v_p(u),H=v_p(h),V=v_p(v)$, using infinity for zero.
+We shall use
+\begin{align*}
+ \lambda_1&=\min(a,U,H,V),\\
+ \lambda_1+\lambda_2
+   &=\min(2a,a+H,a+V,b+U,v_p(uv-h^2)),\\
+ \lambda_4&=\max(b,2a-U,a+b-H,2b-V).
+\end{align*}
+These follow from the entries, two-rowed minors, and inverse
+of $L$, respectively. The sum of the four exponents is $2a+2b$.
+
+\emph{Diagonal and one-sided forms.}
+If $H\ge\min(V,U+d)$, complete the square to eliminate $h$.
+For a diagonal form the exponents split into the two pairs
+\[
+ (i,2a-i),\quad (j,2b-j),\qquad
+ i=\min(U,a),\quad j=\min(V,b).
+\]
+The two pairs are determined, since two different pairs with sum
+$2a$ must share an entry and hence have the same values.
+A nonzero first coefficient contributes the signs of
+$-2u/p^i$ and its negative reciprocal at the two ends of its pair.
+A zero coefficient gives a hyperbolic block with known determinant.
+The second coefficient works the same way. Even when levels
+coincide the signs recover both unit square classes. Indeed two
+nonconstant pairs with different sums have at most one common end,
+so a sign can first be read at an unshared end. Unit square classes
+and valuations suffice by independent rescaling.
+
+Suppose now $H<a$ and $H<\min(V,U+d)$.
+If $U\ge H$ a lower shear kills $u$ by solving
+$u+2h z+v z^2=0$. After division by $p^H$ this has a simple
+root modulo $p$. Likewise if $V\ge H+d$ an upper shear kills
+$v$ by solving $v+2p^d h z+p^{2d}u z^2=0$.
+Each operation preserves $H$ and the opposite diagonal entry.
+If at least one diagonal coefficient has been eliminated, the
+ordered exponents are as follows.
+\[
+\begin{array}{c|cccc}
+ (u,v)&\lambda_1&\lambda_2&\lambda_3&\lambda_4\\ \hline
+ (0,0)&H&H&a+b-H&a+b-H\\
+ (u,0),\ u\ne0&U&2H-U&a+b-H&a+b-H\\
+ (0,v),\ v\ne0&H&H&2a+V-2H&2b-V
+\end{array}
+\]
+In the second row $0<H-U<d$, and in the third $0<V-H<d$.
+In all three rows
+$\lambda_1+\lambda_2<2a<\lambda_1+\lambda_3$, excluding
+the diagonal case. Equalities at the two ends distinguish the
+rows. A surviving $u$ has its unit square class given by the
+first sign, from $-2u$ in $L$. A surviving $v$ is read from
+the last sign, from $2v/B^2$ in $L^{-1}$. After rescaling the
+surviving coefficient the other coordinate can normalize $h$.
+
+\emph{The remaining ternary case.}
+We have $0<H-U<d$ and $0<V-H<d$. Since $\min(a,d)=2$ and $H<a$, we have $H-U=1$. Put $l=V-H$.
+When $l>1$ the four exponents are
+\[
+ U,\quad 2H-U,\quad 2a+V-2H,\quad 2b-V .
+\]
+Both end pairs are strict, and
+$\lambda_1+\lambda_2<2a<\lambda_1+\lambda_3$.
+When $l=1$, write $u=p^U u_0$, $h=p^H h_0$, $v=p^V v_0$,
+and put
+\[
+ c=\min\{a-H,v_p(u_0v_0-h_0^2)\}.
+\]
+The four exponents are now
+\[
+ U,\quad V+c,\quad 2a-U-c,\quad 2b-V .
+\]
+Again both end pairs are strict. For $c>0$ there is no pair
+with sum $2a$, since $\lambda_1+\lambda_3<2a$ while
+$\lambda_1+\lambda_4$ and $\lambda_2+\lambda_3$ exceed $2a$.
+For $c=0$ a diagonal form with these exponents would have to use
+the pair $(V,2b-V)$ for the second coefficient. Its two signs
+would multiply to the class of $-1$. In the displayed form their
+product is the class of
+$-(1-h_0^2/(u_0v_0))$, by eliminating $-2u$ from $L$ and using
+$2v/B^2$ in the inverse. The parenthesis is $2$ modulo $3$,
+a nonsquare, so this case is distinguished as well.
+
+In every remaining form $U=\lambda_1$ and $V=2b-\lambda_4$,
+and the signs there determine the square classes of the unit
+parts of $u,v$. If $a=2$ then $H=1$. Independent rescaling
+matches $u,v$, and the remaining sign choice matches $h$, which
+has just one significant ternary digit.
+
+It remains to treat $d=2$ and $a>2$, so $l=1$. Put $N=a-U$.
+Factoring $p^U$ and scaling the second coordinate by $p$ reduces
+the comparison to
+\[
+ R=\begin{pmatrix}u_0&h_0\\h_0&v_0\end{pmatrix},
+ \qquad u_0,v_0\bmod p^N,\quad h_0\bmod p^{N-1},
+\]
+under changes of basis invertible and diagonal modulo $p$.
+Indeed conjugating $S$ by $\operatorname{diag}(1,p)$ gives
+exactly these changes. The center gives
+$c=\min(N-1,v_p(\det R))$ and, when $c<N-1$, the leading
+unit square class of $\det R$ from the first two signs.
+For the latter assertion the minor $4\det M$ is the unique
+minor up to symmetry of least valuation. Equivalently after
+eliminating $-2u$, the next pivot is $-2\det M/u$.
+
+Scale the first coordinate to match $u_0$ and the second to
+match $\det R$ modulo $p^{N-1}$, possible by this information.
+The sign of the second scaling can match $h_0$ modulo $3$.
+An upper shear divisible by $p$ now matches $h_0$ modulo
+$p^{N-1}$ while preserving the determinant, hence matches $v_0$
+to that precision. A final upper shear by $p^{N-1}w$ leaves
+the visible part of $h_0$ fixed and changes $v_0$ by
+$2p^{N-1}w h_0$ modulo $p^N$. This matches the last digit
+and completes the proof.
+\end{proof}
+
+\subsection{Unbounded families on two generators}
+
+The following family shows that matching by an automorphism can fail on a
+two-generator group even though Theorem~\ref{thm:classification}
+still recovers every indicator sequence up to permutation.
+
+\begin{proposition}\label{prop:two-marked}
+For every prime $p$ and $r\ge5$, set $P=p^r$.
+There are at least $p^{r-4}$ mutually Morita equivalent unitary
+pointed categories on $G=C_{P^2}\times C_{P^4}$ with equal
+multisets of indicator sequences, no two of which admit a group
+isomorphism preserving all indicators.
+\end{proposition}
+
+\begin{proof}
+Write $x,y$ for the coordinate generators and $\delta=\gcd(2,p)$.
+Take all integers $0\le h<P/\delta$ satisfying
+\[
+ h\equiv2\bmod 8\quad(p=2),\qquad
+ h\equiv3\bmod 9\quad(p=3),\qquad
+ h\equiv2\bmod p\quad(p\ge5),
+\]
+using the applicable condition. There are respectively
+$2^{r-4},3^{r-2},p^{r-1}$ choices. For $g=(i,j)$ with analogous
+primed coordinates use the associator
+\[
+ \omega_h(g,g',g'')=
+ e\left(\frac{i}{P^2}[i',i'']_{P^2}
+          +\frac{2Ph i+j}{P^2}[j',j'']_{P^4}\right).
+\]
+As in Section~\ref{sec:three}, the half-braiding
+\[
+ e\left(\frac{ii'}{P^4}+\frac{(2Ph i+j)j'}{P^6}\right)
+\]
+gives a lift of $g$ and the center is pointed.
+For the lifts $E_x,E_y$ and corresponding characters $H_x,H_y$,
+the additive quadratic form is
+\[
+ q(aE_x+bE_y+cH_x+dH_y)=
+ \frac{a^2}{P^4}+\frac{2hab}{P^5}+\frac{b^2}{P^6}
+ +\frac{ac}{P^2}+\frac{bd}{P^4}.
+\]
+
+Put $D=1-h^2$, a $p$-adic unit. In the following calculation
+we take values in $\mathbb Q/\mathbb Z_{(p)}$, identified with
+the $p$-primary part of $\mathbb Q/\mathbb Z$. All coefficients
+of group elements belong to $\mathbb Z_{(p)}$. The four elements
+\begin{align*}
+ U&=E_y,& W&=E_x-hP E_y,\\
+ V&=H_y+\frac{hP E_x-P^2E_y}{2D},&
+ T&=H_x+hP H_y-\frac{P^2}{2}E_x
+\end{align*}
+are pairwise orthogonal, with quadratic values
+\[
+ \frac1{P^6},\qquad \frac D{P^4},\qquad
+ -\frac1{4P^2D},\qquad -\frac14
+\]
+in the order $U,W,V,T$. Their self-pairings have orders
+$P^6/\delta,P^4/\delta,\delta P^2,\delta$.
+Pairing a relation successively with the four elements shows
+that the coefficients are multiples of those orders.
+Their product is $P^{12}=|G|^2$, so the four cyclic factors
+with those orders exhaust the center. For any two parameters,
+the ratio of their $D$'s is a square modulo every power of $p$,
+since it is $1$ modulo $p$ for odd $p$ and $1$ modulo $8$ for
+$p=2$. Rescaling $W,V$ by reciprocal units therefore gives
+isometric centers. This proves Morita equivalence, and
+Theorem~\ref{thm:classification} gives equality of the multisets.
+
+An isomorphism to the group with parameter $h'$ has the form
+$x\mapsto ax'+P^2c y'$, $y\mapsto bx'+dy'$, with $a,d$ units.
+Preservation of $\nu_{P^2}(x)$ and $\nu_{P^4}(y)$ gives
+\[
+ a^2+2Ph'ac\equiv d^2+2Ph'bd\equiv1\pmod{P^2}.
+\]
+Thus $a,d$ are each congruent to $1$ or $-1$ modulo $P/\delta$.
+Preserving the ratio
+\[
+ \frac{\nu_{P^4}(x+y)}
+      {\nu_{P^4}(x)\nu_{P^4}(y)}
+ =e(2h/P)
+\]
+forces $h\equiv ad h'\pmod{P/\delta}$.
+Our choice of residues excludes $h\equiv-h'$, so $h=h'$.
+\end{proof}
+
+\needspace{9\baselineskip}
+\section*{Acknowledgment}
+
+I asked for a stronger theorem on the subject of my work on
+Haagerup--Izumi categories after questioning how much of the earlier
+conclusion followed at once from existing results. The resulting
+investigation of indicators in near-group categories led to
+Tucker's conjecture. I asked for independent parallel work on
+these questions.
+
+Astra, an AI assistant from OpenAI, identified the question in
+Tucker's paper, constructed the counterexamples, developed the
+proofs, checked the literature and drafted this manuscript.
+Separate runs checked the formulas and computed finite examples.
+The proofs are mathematical arguments. No formal verification
+is claimed.
+
+\needspace{7\baselineskip}
+\begin{thebibliography}{99}\raggedright
+\bibitem{EGNO}
+P. Etingof, S. Gelaki, D. Nikshych and V. Ostrik,
+\href{https://math.mit.edu/~etingof/egnobookfinal.pdf}{\emph{Tensor Categories}},
+Mathematical Surveys and Monographs \textbf{205}, American Mathematical Society, 2015.
+\href{https://doi.org/10.1090/surv/205}{doi:10.1090/surv/205}.
+
+\bibitem{ENOext}
+P. Etingof, D. Nikshych and V. Ostrik,
+Weakly group-theoretical and solvable fusion categories,
+Adv. Math. \textbf{226} (2011), 176--205.
+\href{https://doi.org/10.1016/j.aim.2010.06.009}{doi:10.1016/j.aim.2010.06.009}.
+\arxiv{0809.3031v2}.
+
+\bibitem{HLYY}
+H.-L. Huang, G. Liu, Y. Yang and Y. Ye,
+Finite quasi-quantum groups of diagonal type,
+J. Reine Angew. Math. \textbf{759} (2020), 201--243.
+\href{https://doi.org/10.1515/crelle-2017-0058}{doi:10.1515/crelle-2017-0058}.
+\arxiv{1611.04096v2}.
+
+\bibitem{MN}
+G. Mason and S.-H. Ng,
+Group cohomology and gauge equivalence of some twisted quantum doubles,
+Trans. Amer. Math. Soc. \textbf{353} (2001), 3465--3509.
+\href{https://doi.org/10.1090/S0002-9947-01-02771-4}{doi:10.1090/S0002-9947-01-02771-4}.
+\arxiv{math/0002246}.
+
+\bibitem{MS}
+M. Mignard and P. Schauenburg,
+Morita equivalence of pointed fusion categories of small rank,
+preprint (2017). \arxiv{1708.06538}.
+
+\bibitem{NS}
+S.-H. Ng and P. Schauenburg,
+Frobenius--Schur indicators and exponents of spherical categories,
+Adv. Math. \textbf{211} (2007), 34--71.
+\href{https://doi.org/10.1016/j.aim.2006.07.017}{doi:10.1016/j.aim.2006.07.017}.
+\arxiv{math/0601012v3}.
+
+\bibitem{Tucker}
+H. Tucker,
+Frobenius--Schur indicators for near-group and Haagerup--Izumi fusion categories,
+Pacific J. Math. \textbf{303} (2019), 337--359.
+\href{https://doi.org/10.2140/pjm.2019.303.337}{doi:10.2140/pjm.2019.303.337}.
+\arxiv{1510.05696v2}.
+
+\bibitem{Uribe}
+B. Uribe,
+On the classification of pointed fusion categories up to weak Morita equivalence,
+Pacific J. Math. \textbf{290} (2017), 437--466.
+\href{https://doi.org/10.2140/pjm.2017.290.437}{doi:10.2140/pjm.2017.290.437}.
+\arxiv{1511.05522}.
+\end{thebibliography}
+\end{document}

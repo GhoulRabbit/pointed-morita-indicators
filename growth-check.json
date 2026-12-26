@@ -1,0 +1,134 @@
+[
+  {
+    "prime": 2,
+    "matrix_size": 2,
+    "group_log_order": 30,
+    "matrices": 1,
+    "minor_tests": 3,
+    "distinct_indicator_distributions": 1,
+    "single_moment_bit_tests": 0,
+    "distinct_hyperbolic_centers": 1,
+    "largest_common_center_family": 1
+  },
+  {
+    "prime": 3,
+    "matrix_size": 2,
+    "group_log_order": 30,
+    "matrices": 1,
+    "minor_tests": 3,
+    "distinct_indicator_distributions": 1,
+    "single_moment_bit_tests": 0,
+    "distinct_hyperbolic_centers": 1,
+    "largest_common_center_family": 1
+  },
+  {
+    "prime": 5,
+    "matrix_size": 2,
+    "group_log_order": 30,
+    "matrices": 1,
+    "minor_tests": 3,
+    "distinct_indicator_distributions": 1,
+    "single_moment_bit_tests": 0,
+    "distinct_hyperbolic_centers": 1,
+    "largest_common_center_family": 1
+  },
+  {
+    "prime": 2,
+    "matrix_size": 4,
+    "group_log_order": 116,
+    "matrices": 2,
+    "minor_tests": 20,
+    "distinct_indicator_distributions": 2,
+    "single_moment_bit_tests": 2,
+    "distinct_hyperbolic_centers": 1,
+    "largest_common_center_family": 2
+  },
+  {
+    "prime": 3,
+    "matrix_size": 4,
+    "group_log_order": 116,
+    "matrices": 2,
+    "minor_tests": 20,
+    "distinct_indicator_distributions": 2,
+    "single_moment_bit_tests": 2,
+    "distinct_hyperbolic_centers": 1,
+    "largest_common_center_family": 2
+  },
+  {
+    "prime": 5,
+    "matrix_size": 4,
+    "group_log_order": 116,
+    "matrices": 2,
+    "minor_tests": 20,
+    "distinct_indicator_distributions": 2,
+    "single_moment_bit_tests": 2,
+    "distinct_hyperbolic_centers": 1,
+    "largest_common_center_family": 2
+  },
+  {
+    "prime": 2,
+    "matrix_size": 6,
+    "group_log_order": 258,
+    "matrices": 8,
+    "minor_tests": 168,
+    "distinct_indicator_distributions": 8,
+    "single_moment_bit_tests": 24,
+    "distinct_hyperbolic_centers": 1,
+    "largest_common_center_family": 8
+  },
+  {
+    "prime": 3,
+    "matrix_size": 6,
+    "group_log_order": 258,
+    "matrices": 8,
+    "minor_tests": 168,
+    "distinct_indicator_distributions": 8,
+    "single_moment_bit_tests": 24,
+    "distinct_hyperbolic_centers": 1,
+    "largest_common_center_family": 8
+  },
+  {
+    "prime": 5,
+    "matrix_size": 6,
+    "group_log_order": 258,
+    "matrices": 8,
+    "minor_tests": 168,
+    "distinct_indicator_distributions": 8,
+    "single_moment_bit_tests": 24,
+    "distinct_hyperbolic_centers": 1,
+    "largest_common_center_family": 8
+  },
+  {
+    "prime": 2,
+    "matrix_size": 8,
+    "group_log_order": 456,
+    "matrices": 64,
+    "minor_tests": 2304,
+    "distinct_indicator_distributions": 64,
+    "single_moment_bit_tests": 384,
+    "distinct_hyperbolic_centers": 1,
+    "largest_common_center_family": 64
+  },
+  {
+    "prime": 3,
+    "matrix_size": 8,
+    "group_log_order": 456,
+    "matrices": 64,
+    "minor_tests": 2304,
+    "distinct_indicator_distributions": 64,
+    "single_moment_bit_tests": 384,
+    "distinct_hyperbolic_centers": 1,
+    "largest_common_center_family": 64
+  },
+  {
+    "prime": 5,
+    "matrix_size": 8,
+    "group_log_order": 456,
+    "matrices": 64,
+    "minor_tests": 2304,
+    "distinct_indicator_distributions": 64,
+    "single_moment_bit_tests": 384,
+    "distinct_hyperbolic_centers": 1,
+    "largest_common_center_family": 64
+  }
+]
